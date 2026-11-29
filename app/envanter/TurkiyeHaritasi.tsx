@@ -309,12 +309,13 @@ export default function TurkiyeHaritasi({ iller }: { iller: HaritaIl[] }) {
             )}
 
             <div className="flex flex-col gap-2 pt-1">
-              <Link href={secili.detayHref} className="btn-primary justify-center">
+              {/* M1 · Von Restorff: tek birincil = teklif; il detayı ikincil */}
+              <Link href="/teklif-al" className="btn-primary justify-center">
+                Bu il için teklif al
+              </Link>
+              <Link href={secili.detayHref} className="btn-secondary justify-center">
                 {secili.detayLabel}
                 <ArrowRight size={16} />
-              </Link>
-              <Link href="/teklif-al" className="btn-secondary justify-center">
-                Bu il için teklif al
               </Link>
             </div>
           </div>

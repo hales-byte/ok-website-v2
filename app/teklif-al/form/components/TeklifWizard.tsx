@@ -7,9 +7,7 @@ import {
   useCallback,
   useRef,
 } from "react";
-import Link from "next/link";
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
-import { CheckCircle2, ArrowRight } from "lucide-react";
 import { formReducer, initialState } from "../state";
 import {
   saveFormState,
@@ -33,6 +31,9 @@ import { Step3Formatlar } from "./Step3Formatlar";
 import { Step4ButceZaman } from "./Step4ButceZaman";
 import { Step5Iletisim } from "./Step5Iletisim";
 import { Step6Onay } from "./Step6Onay";
+import { OnayKarti } from "./OnayKarti";
+import { HataKutusu } from "./HataKutusu";
+import { HATA_KUTUSU } from "@/src/data/content/teklif-etkilesim";
 
 /**
  * Multi-step form wizard'ın ana orchestration bileşeni.
@@ -188,7 +189,12 @@ export function TeklifWizard() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, [resumeData]);
 
+  // Çift gönderim kilidi: dispatch → yeniden çizim arasındaki kısa aralıkta
+  // ikinci tık / Enter yeni bir istek açmasın (state kapanışı bayat olabilir).
+  const gonderimKilidi = useRef(false);
+
   const handleSubmit = useCallback(async () => {
+    if (gonderimKilidi.current) return;
     // Sessizce dönmek yerine sebebi söyle: sayfa yenilendiğinde PII
     // localStorage'dan bilinçli silindiği için ad soyad/e-posta boşalabiliyor
     // ve buton "ölü" görünüyordu.
@@ -201,6 +207,7 @@ export function TeklifWizard() {
       return;
     }
 
+    gonderimKilidi.current = true;
     dispatch({ type: "SUBMITTING" });
 
     try {
@@ -216,12 +223,12 @@ export function TeklifWizard() {
       } else {
         dispatch({ type: "SUBMIT_ERROR", error: result.error });
       }
-    } catch (err) {
-      const errorMsg =
-        err instanceof Error
-          ? err.message
-          : "Beklenmeyen bir hata oluştu. Lütfen tekrar deneyin.";
-      dispatch({ type: "SUBMIT_ERROR", error: errorMsg });
+    } catch {
+      // Ağ kopması vb. — tarayıcının İngilizce hata metni ("Failed to fetch")
+      // kullanıcıya gösterilmez; sakin Türkçe açıklama verilir.
+      dispatch({ type: "SUBMIT_ERROR", error: HATA_KUTUSU.baglanti });
+    } finally {
+      gonderimKilidi.current = false;
     }
   }, [state, formStartTime]);
 
@@ -257,7 +264,7 @@ export function TeklifWizard() {
   }
 
   if (state.submitted) {
-    return <SuccessScreen />;
+    return <OnayKarti />;
   }
 
   const stepInfo = getStepInfo(state.currentStep);
@@ -339,68 +346,14 @@ export function TeklifWizard() {
           />
         </div>
 
-        {state.error && (
-          <div className="mt-6 p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm flex items-start gap-3 animate-fadeIn">
-            <div className="shrink-0 mt-0.5">⚠️</div>
-            <div>
-              <div className="font-medium mb-1">Talebiniz gönderilemedi</div>
-              <div>{state.error}</div>
-              <div className="text-xs mt-2 text-red-600">
-                Sorun devam ederse{" "}
-                <a
-                  href="mailto:satis@objektifkriter.com.tr"
-                  className="underline font-medium"
-                >
-                  satis@objektifkriter.com.tr
-                </a>{" "}
-                üzerinden bize ulaşabilirsiniz.
-              </div>
-            </div>
-          </div>
-        )}
+        {/* Hata: sakin kutu + veriler korunur + "Tekrar dene" (yalnız form
+            gönderilebilir durumdaysa — eksik alan hatasında geri dönmek gerekir) */}
+        <HataKutusu
+          mesaj={state.error}
+          tekrarDeneniyor={state.submitting}
+          onTekrarDene={isFormSubmittable(state) ? handleSubmit : undefined}
+        />
       </WizardLayout>
     </>
-  );
-}
-
-function SuccessScreen() {
-  return (
-    <div className="min-h-[80vh] flex items-center justify-center py-16">
-      <div className="container-narrow max-w-2xl text-center space-y-8">
-        <div className="inline-flex w-20 h-20 rounded-full bg-[var(--color-primary)]/10 items-center justify-center mx-auto animate-fadeIn">
-          <CheckCircle2
-            size={48}
-            className="text-[var(--color-primary)]"
-            strokeWidth={2}
-          />
-        </div>
-        <div className="space-y-4">
-          <h2 className="text-3xl md:text-5xl font-bold leading-tight">
-            Talebiniz <span className="text-gradient">ulaştı</span>
-          </h2>
-          <p className="text-lg text-[var(--color-text-secondary)] leading-relaxed">
-            15 dakika içinde Satış Uzmanımız sizinle iletişime geçecek.
-          </p>
-          <p className="text-base text-[var(--color-text-secondary)] leading-relaxed">
-            Soru ve talepleriniz için:{" "}
-            <a
-              href="mailto:satis@objektifkriter.com.tr"
-              className="text-[var(--color-primary)] hover:underline"
-            >
-              satis@objektifkriter.com.tr
-            </a>
-          </p>
-        </div>
-        <div className="flex flex-col sm:flex-row gap-3 justify-center pt-4">
-          <Link href="/" className="btn-secondary">
-            Ana Sayfa
-          </Link>
-          <Link href="/hizmetler" className="btn-primary">
-            Hizmetlerimiz
-            <ArrowRight size={18} />
-          </Link>
-        </div>
-      </div>
-    </div>
   );
 }

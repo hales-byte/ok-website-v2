@@ -39,7 +39,7 @@ export default function ErrorPage({ error, reset }: ErrorPageProps) {
             )}
           </div>
           <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
-            <button onClick={reset} className="btn-primary">
+            <button onClick={reset} className="btn-secondary">
               <RefreshCw size={18} />
               Tekrar Dene
             </button>

@@ -1,8 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, RotateCcw } from "lucide-react";
 import { TOTAL_STEPS } from "../types";
+import { useAltCubukYuksekligi } from "@/lib/alt-cubuk";
+import { GONDERIM_METNI } from "@/src/data/content/teklif-etkilesim";
+
+// Birincil düğme: renk geçişi 150ms ease-out, basınca en fazla scale(0.98)
+const BIRINCIL_DUGME =
+  "flex min-h-12 items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[var(--color-primary)] text-white font-medium hover:bg-[var(--color-primary-hover)] active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100 transition-[background-color,opacity,scale] duration-150 ease-out shadow-lg shadow-[var(--color-primary)]/20";
 
 type WizardLayoutProps = {
   currentStep: number;
@@ -46,6 +52,10 @@ export function WizardLayout({
   const [adimDegisti, setAdimDegisti] = useState(false);
   if (!adimDegisti && currentStep !== ilkAdim) setAdimDegisti(true);
 
+  // Alt gezinme çubuğunun yüksekliği → WhatsApp düğmesi üstüne kayar
+  const altCubukRef = useRef<HTMLDivElement>(null);
+  useAltCubukYuksekligi(altCubukRef, true);
+
   function handleResetClick() {
     const ok = window.confirm(
       "Tüm bilgileriniz silinecek ve baştan başlayacaksınız. Emin misiniz?"
@@ -70,7 +80,7 @@ export function WizardLayout({
             <button
               type="button"
               onClick={handleResetClick}
-              className="flex items-center gap-1.5 text-xs text-[var(--color-text-muted)] hover:text-red-600 transition-colors"
+              className="-mr-2 flex min-h-11 items-center gap-1.5 px-2 text-xs text-[var(--color-text-muted)] hover:text-red-600 transition-colors duration-150"
               title="Formu sıfırla, baştan başla"
             >
               <RotateCcw size={12} />
@@ -131,14 +141,17 @@ export function WizardLayout({
       </main>
 
       {/* NAVIGATION — altta yapışkan */}
-      <div className="sticky bottom-0 z-30 bg-[var(--color-bg)]/85 backdrop-blur-md border-t border-[var(--color-border-subtle)]">
-        <div className="container-narrow py-5">
+      <div
+        ref={altCubukRef}
+        className="sticky bottom-0 z-30 bg-[var(--color-bg)]/85 backdrop-blur-md border-t border-[var(--color-border-subtle)] pb-[env(safe-area-inset-bottom)]"
+      >
+        <div className="container-narrow py-4 md:py-5">
           <div className="flex items-center justify-between gap-4">
             <button
               type="button"
               onClick={onBack}
               disabled={!canGoBack || isSubmitting}
-              className="flex items-center gap-2 px-5 py-3 rounded-xl border border-[var(--color-border-subtle)] text-[var(--color-text-secondary)] hover:bg-[var(--color-surface)] hover:border-[var(--color-border)] disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+              className="flex min-h-12 min-w-12 items-center justify-center gap-2 px-5 py-3 rounded-xl border border-[var(--color-border-subtle)] text-[var(--color-text-secondary)] hover:bg-[var(--color-surface)] hover:border-[var(--color-border)] active:scale-[0.98] disabled:opacity-30 disabled:cursor-not-allowed disabled:active:scale-100 transition-[background-color,border-color,opacity,scale] duration-150 ease-out"
               aria-label="Önceki adım"
             >
               <ChevronLeft size={18} />
@@ -159,26 +172,36 @@ export function WizardLayout({
                 type="button"
                 onClick={onSubmit}
                 disabled={!canGoForward || isSubmitting}
-                className="flex items-center gap-2 px-6 py-3 rounded-xl bg-[var(--color-primary)] text-white font-medium hover:bg-[var(--color-primary-hover)] disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-lg shadow-[var(--color-primary)]/20"
+                aria-busy={isSubmitting}
+                className={BIRINCIL_DUGME}
               >
-                {isSubmitting ? (
-                  <>
-                    <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                    Gönderiliyor...
-                  </>
-                ) : (
-                  <>
-                    Talebi Gönder
-                    <ChevronRight size={18} />
-                  </>
-                )}
+                {/* İki etiket aynı ızgara hücresinde üst üste: düğme her zaman
+                    en geniş etiket kadar → "Gönderiliyor..." geçişinde genişlik
+                    değişmez. Görünmeyen etiket `invisible` ile gizli. */}
+                <span className="grid">
+                  <span
+                    className={`col-start-1 row-start-1 flex items-center justify-center gap-2 ${isSubmitting ? "invisible" : ""}`}
+                  >
+                    {GONDERIM_METNI.gonder}
+                    <ChevronRight size={18} aria-hidden="true" />
+                  </span>
+                  <span
+                    className={`col-start-1 row-start-1 flex items-center justify-center gap-2 ${isSubmitting ? "" : "invisible"}`}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white"
+                    />
+                    {GONDERIM_METNI.gonderiliyor}
+                  </span>
+                </span>
               </button>
             ) : (
               <button
                 type="button"
                 onClick={onForward}
                 disabled={!canGoForward || isSubmitting}
-                className="flex items-center gap-2 px-6 py-3 rounded-xl bg-[var(--color-primary)] text-white font-medium hover:bg-[var(--color-primary-hover)] disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-lg shadow-[var(--color-primary)]/20"
+                className={BIRINCIL_DUGME}
               >
                 <span>Devam</span>
                 <ChevronRight size={18} />

@@ -84,7 +84,7 @@ export function Step2Sehirler({ state, dispatch }: Step2SehirlerProps) {
       {/* SEARCH INPUT */}
       <div ref={containerRef} className="relative">
         <div
-          className={`relative flex items-center gap-3 px-5 py-4 rounded-xl border-2 transition-colors ${
+          className={`relative flex items-center gap-3 px-5 py-1.5 rounded-xl border-2 transition-colors ${
             showSuggestions
               ? "border-[var(--color-primary)] bg-[var(--color-bg)]"
               : "border-[var(--color-border-subtle)] bg-[var(--color-surface)]"
@@ -107,7 +107,7 @@ export function Step2Sehirler({ state, dispatch }: Step2SehirlerProps) {
             onKeyDown={handleInputKey}
             placeholder="Şehir ara — örn. İstanbul, Ankara, İzmir..."
             aria-label="Şehir ara"
-            className="flex-1 bg-transparent outline-none text-base placeholder:text-[var(--color-text-muted)]"
+            className="flex-1 min-h-11 bg-transparent outline-none text-base placeholder:text-[var(--color-text-muted)]"
             autoComplete="off"
           />
           {query && (

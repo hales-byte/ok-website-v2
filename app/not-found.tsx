@@ -19,7 +19,7 @@ export default function NotFound() {
             </p>
           </div>
           <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
-            <Link href="/" className="btn-primary">
+            <Link href="/" className="btn-secondary">
               <Home size={18} />
               Ana Sayfa
             </Link>

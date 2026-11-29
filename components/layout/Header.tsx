@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Menu, X, ChevronDown, Briefcase, Users, Sparkles, ArrowRight } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
@@ -41,6 +42,9 @@ export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [cozumlerOpen, setCozumlerOpen] = useState(false);
   const cozumlerRef = useRef<HTMLDivElement>(null);
+  // M1 · Von Restorff: /teklif-al'da ekranın tek birincil düğmesi formun
+  // "Devam / Talebi Gönder" düğmesi; üst menüdeki "Teklif Al" ikincile döner.
+  const teklifSayfasi = usePathname()?.startsWith("/teklif-al") ?? false;
 
   // Dropdown dışına tıklayınca kapat (touch device + dışa-tık desteği)
   useEffect(() => {
@@ -179,14 +183,17 @@ export function Header() {
         </nav>
 
         <div className="hidden md:block">
-          <Link href="/teklif-al" className="btn-primary text-sm py-2 px-4">
+          <Link
+            href="/teklif-al"
+            className={`${teklifSayfasi ? "btn-secondary" : "btn-primary"} text-sm py-2 px-4`}
+          >
             Teklif Al
           </Link>
         </div>
 
         <button
           onClick={() => setMobileOpen(!mobileOpen)}
-          className="md:hidden p-2 text-[var(--color-text-primary)]"
+          className="md:hidden -mr-2.5 flex h-11 w-11 items-center justify-center text-[var(--color-text-primary)]"
           aria-label="Menüyü aç/kapat"
         >
           {mobileOpen ? <X size={24} /> : <Menu size={24} />}
@@ -254,7 +261,7 @@ export function Header() {
             <Link
               href="/teklif-al"
               onClick={() => setMobileOpen(false)}
-              className="btn-primary mt-3"
+              className={`${teklifSayfasi ? "btn-secondary" : "btn-primary"} mt-3`}
             >
               Teklif Al
             </Link>

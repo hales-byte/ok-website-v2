@@ -98,7 +98,7 @@ export function Step5Iletisim({ state, dispatch }: Step5IletisimProps) {
                 placeholder="Örn. Kahve Dünyası"
                 autoComplete="off"
                 maxLength={120}
-                className="w-full bg-transparent outline-none text-base placeholder:text-[var(--color-text-muted)]"
+                className="w-full min-h-11 bg-transparent outline-none text-base placeholder:text-[var(--color-text-muted)]"
               />
             )}
           </FieldWrapper>
@@ -224,7 +224,7 @@ export function Step5Iletisim({ state, dispatch }: Step5IletisimProps) {
             aria-required="true"
             aria-invalid={emailValid === false || undefined}
             aria-describedby={emailValid != null ? describedById : undefined}
-            className="w-full bg-transparent outline-none text-base placeholder:text-[var(--color-text-muted)]"
+            className="w-full min-h-11 bg-transparent outline-none text-base placeholder:text-[var(--color-text-muted)]"
           />
         )}
       </FieldWrapper>
@@ -257,7 +257,7 @@ export function Step5Iletisim({ state, dispatch }: Step5IletisimProps) {
             aria-required="true"
             aria-invalid={adsoyadValid === false || undefined}
             aria-describedby={adsoyadValid != null ? describedById : undefined}
-            className="w-full bg-transparent outline-none text-base placeholder:text-[var(--color-text-muted)]"
+            className="w-full min-h-11 bg-transparent outline-none text-base placeholder:text-[var(--color-text-muted)]"
           />
         )}
       </FieldWrapper>
@@ -306,7 +306,7 @@ export function Step5Iletisim({ state, dispatch }: Step5IletisimProps) {
                   maxLength={25}
                   aria-invalid={telefonValid === false || undefined}
                   aria-describedby={telefonValid != null ? describedById : undefined}
-                  className="w-full bg-transparent outline-none text-base placeholder:text-[var(--color-text-muted)]"
+                  className="w-full min-h-11 bg-transparent outline-none text-base placeholder:text-[var(--color-text-muted)]"
                 />
               )}
             </FieldWrapper>
@@ -328,7 +328,7 @@ export function Step5Iletisim({ state, dispatch }: Step5IletisimProps) {
                   placeholder="Şirketiniz"
                   autoComplete="organization"
                   maxLength={160}
-                  className="w-full bg-transparent outline-none text-base placeholder:text-[var(--color-text-muted)]"
+                  className="w-full min-h-11 bg-transparent outline-none text-base placeholder:text-[var(--color-text-muted)]"
                 />
               )}
             </FieldWrapper>
@@ -346,7 +346,7 @@ export function Step5Iletisim({ state, dispatch }: Step5IletisimProps) {
                       value: e.target.value,
                     })
                   }
-                  className="w-full bg-transparent outline-none text-base text-[var(--color-text-primary)] cursor-pointer appearance-none"
+                  className="w-full min-h-11 bg-transparent outline-none text-base text-[var(--color-text-primary)] cursor-pointer appearance-none"
                 >
                   <option value="">Sektörünüzü seçin</option>
                   {SEKTORLER.map((sektor) => (
@@ -433,7 +433,7 @@ function FieldWrapper({
         )}
       </div>
       <div
-        className={`px-4 py-3 rounded-xl border-2 transition-colors ${
+        className={`px-4 py-0.5 rounded-xl border-2 transition-colors ${
           valid === false
             ? "border-red-200 bg-red-50/30"
             : valid === true

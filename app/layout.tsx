@@ -6,6 +6,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
+import { MobilTeklifCubugu } from "@/components/MobilTeklifCubugu";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 
@@ -78,6 +79,8 @@ export default function RootLayout({
             kullanır, Çerez Politikası uyarınca onay bandı gerekmez. İleride
             analitik/pazarlama çerezi eklenirse geri açılır. */}
         <WhatsAppFloat />
+        {/* M1: mobilde ~1 ekran kaydırınca beliren sabit "Teklif Al" çubuğu */}
+        <MobilTeklifCubugu />
         {/* Organization JSON-LD — SEO temeli */}
         <script
           type="application/ld+json"

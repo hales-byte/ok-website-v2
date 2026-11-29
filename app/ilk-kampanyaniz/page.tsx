@@ -83,12 +83,12 @@ export default function IlkKampanyanizPage() {
                   href="https://wa.me/905529185864?text=Merhaba%2C%20ilk%20kez%20a%C3%A7%C4%B1khava%20reklam%C4%B1%20yapt%C4%B1rmak%20istiyorum.%20Bilgi%20alabilir%20miyim%3F"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-primary"
+                  className="btn-secondary"
                 >
                   <WhatsAppIcon size={18} />
                   WhatsApp ile başlayalım
                 </a>
-                <Link href="/teklif-al" className="btn-secondary">
+                <Link href="/teklif-al" className="btn-primary">
                   Form üzerinden başlat
                   <ArrowRight size={18} />
                 </Link>
@@ -201,12 +201,12 @@ export default function IlkKampanyanizPage() {
                   href="https://wa.me/905529185864?text=Merhaba%2C%20ilk%20kez%20a%C3%A7%C4%B1khava%20reklam%C4%B1%20yapt%C4%B1rmak%20istiyorum.%20Bilgi%20alabilir%20miyim%3F"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-primary"
+                  className="btn-secondary"
                 >
                   <WhatsAppIcon size={18} />
                   WhatsApp ile yaz
                 </a>
-                <Link href="/teklif-al" className="btn-secondary">
+                <Link href="/teklif-al" className="btn-primary">
                   Form üzerinden başla
                   <ArrowRight size={18} />
                 </Link>

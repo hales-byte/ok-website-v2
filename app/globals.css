@@ -147,7 +147,9 @@
     color: #FFFFFF;
     font-weight: 600;
     border-radius: 0.5rem;
-    transition: all 200ms ease;
+    /* M1: yalnız renk + transform, hover 150ms ease-out ("all" değil) */
+    transition: background-color 150ms ease-out, color 150ms ease-out,
+      transform 150ms ease-out;
   }
 
   .btn-primary:hover {
@@ -166,12 +168,27 @@
     font-weight: 500;
     border-radius: 0.5rem;
     border: 1px solid var(--color-border-subtle);
-    transition: all 200ms ease;
+    transition: background-color 150ms ease-out, border-color 150ms ease-out,
+      transform 150ms ease-out;
   }
 
   .btn-secondary:hover {
     background: var(--color-surface-elevated);
     border-color: rgba(0, 210, 255, 0.4);
+  }
+
+  /* M1 · basma geri bildirimi: en fazla scale(0.98), esneme/geri sekme yok */
+  .btn-primary:active,
+  .btn-secondary:active {
+    transform: scale(0.98);
+  }
+
+  /* M1 · Fitts: mobilde düğmeler en az 44px yüksek dokunma alanı */
+  @media (max-width: 767px) {
+    .btn-primary,
+    .btn-secondary {
+      min-height: 2.75rem;
+    }
   }
 
   .text-gradient {
@@ -554,5 +571,116 @@
   }
   .container-narrow {
     max-width: 100%;
+  }
+}
+
+/* ─────────────────────────────────────────────
+   M1 — Teklif hattı mikro-etkileşimleri (2026-11-29)
+   Standart: hover 150–200ms · giriş 250–300ms · hiçbiri >500ms ·
+   giriş ease-out / çıkış ease-in · yalnız transform + opacity ·
+   prefers-reduced-motion: hareket kapanır, yalnız opacity kalır.
+   ───────────────────────────────────────────── */
+
+/* Onay kartı / hata kutusu girişi: opacity 0→1 + translateY(8px→0) */
+@keyframes onayGiris {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes onayBelir {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.animate-onayGiris {
+  animation: onayGiris 300ms ease-out both;
+}
+
+/* Onay işareti: çizgi çizilerek gelir (pathLength=1 → dasharray 1) */
+@keyframes onayCiz {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.onay-isaret {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: onayCiz 400ms ease-out 150ms forwards;
+}
+
+/* Mobil sabit "Teklif Al" çubuğu: giriş 250ms ease-out, çıkış 200ms ease-in */
+.mobil-cta-cubuk {
+  transform: translateY(100%);
+  opacity: 0;
+  transition: transform 200ms ease-in, opacity 200ms ease-in;
+}
+.mobil-cta-cubuk.mobil-cta-acik {
+  transform: translateY(0);
+  opacity: 1;
+  transition: transform 250ms ease-out, opacity 250ms ease-out;
+}
+
+/* Fitts · mobilde her bağımsız dokunma hedefi en az 44×44px.
+   - Metin içindeki satır içi linkler (display:inline) etkilenmez — min-height
+     satır içi öğeye uygulanmaz.
+   - @layer base + :where → özgüllük 0; bileşendeki min-h-* / min-w-*
+     sınıfları her zaman üstün gelir.
+   - Özel onay kutuları (role=checkbox) ve label içindekiler hariç: dokunma
+     alanı zaten kapsayan label kartıdır. */
+@layer base {
+  @media (max-width: 767px) {
+    :where(main, footer)
+      :where(a, button, select, summary, [role="button"]):where(:not(label *)) {
+      min-height: 2.75rem;
+      min-width: 2.75rem;
+      align-content: center;
+    }
+  }
+}
+
+/* Footer'ın son satırı sabit çubuğun altında kalmasın (yalnız mobil) */
+@media (max-width: 767px) {
+  .mobil-cta-bosluk {
+    padding-bottom: calc(4.75rem + env(safe-area-inset-bottom));
+  }
+}
+
+/* WhatsApp yüzen düğmesi: güvenli alan + alt çubuk kadar yukarı kayma.
+   `translate` ayrı özellik → Tailwind'in hover `scale`'iyle çakışmaz. */
+.wa-float {
+  bottom: calc(1.25rem + env(safe-area-inset-bottom));
+  translate: 0 calc(-1 * var(--alt-cubuk-h, 0px));
+  transition: translate 250ms ease-out, scale 150ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Hareket yok, yalnız opacity geçişi (global kuralın üstüne yazar) */
+  .animate-onayGiris {
+    animation: onayBelir 200ms linear both !important;
+  }
+  .onay-isaret {
+    animation: none !important;
+    stroke-dashoffset: 0;
+  }
+  .mobil-cta-cubuk,
+  .mobil-cta-cubuk.mobil-cta-acik {
+    transform: none;
+    transition: opacity 200ms linear !important;
+  }
+  .wa-float {
+    transition: none !important;
+  }
+  .btn-primary:hover,
+  .btn-primary:active,
+  .btn-secondary:active {
+    transform: none;
   }
 }

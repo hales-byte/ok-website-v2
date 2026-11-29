@@ -88,7 +88,9 @@ export function ResumeBanner({
             <button
               type="button"
               onClick={onResume}
-              className="flex items-center gap-1.5 px-4 py-2 text-xs font-medium rounded-lg bg-[var(--color-primary)] text-white hover:bg-[var(--color-primary-hover)] transition-all shadow-md shadow-[var(--color-primary)]/20"
+              /* M1 · Von Restorff: ekranın tek dolgulu düğmesi alttaki "Devam";
+                 bu düğme kenarlıklı (ghost) ikincil stile döndü. */
+              className="flex items-center gap-1.5 px-4 py-2 text-xs font-medium rounded-lg border border-[var(--color-primary)] text-[var(--color-primary)] hover:bg-[var(--color-primary)]/10 active:scale-[0.98] transition-[background-color,scale] duration-150 ease-out"
               title={`Adım ${step}'ten devam et`}
             >
               <span>Devam Et</span>

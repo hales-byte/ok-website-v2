@@ -278,7 +278,7 @@ export function FormatShowcase() {
                     <>
                       <Link
                         href="/mecralar"
-                        className="btn-primary text-sm py-2.5 px-5"
+                        className="btn-secondary text-sm py-2.5 px-5"
                       >
                         {DIGER_MECRA_SLIDE.cta}
                         <ArrowRight size={16} />
@@ -426,7 +426,7 @@ export function FormatShowcase() {
                 {DIGER_MECRA_SLIDE.aciklama}
               </p>
               <div className="pt-2">
-                <Link href="/mecralar" className="btn-primary text-sm py-2.5 px-5">
+                <Link href="/mecralar" className="btn-secondary text-sm py-2.5 px-5">
                   {DIGER_MECRA_SLIDE.cta}
                   <ArrowRight size={16} />
                 </Link>
