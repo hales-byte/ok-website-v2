@@ -14,11 +14,11 @@
 
 ---
 
-### 2026-11-29 — M1: Teklif formunun son adımı ve "Teklif Al" düğmeleri elden geçti (önizlemede)
+### 2026-11-29 — M1: Teklif formunun son adımı ve "Teklif Al" düğmeleri elden geçti (CANLI)
 **Ne yapıldı:** Teklif formu gönderilince artık özenli bir teşekkür kartı çıkıyor (onay işareti çizilerek geliyor, "sırada ne olacak" üç adımda yazıyor); bir sorun olursa sakin bir uyarı + "Tekrar dene" çıkıyor ve yazılanlar silinmiyor. Her ekranda tek bir öne çıkan düğme kaldı, telefonda sayfa aşağı kayınca altta sabit bir "Teklif Al" çubuğu beliriyor, tüm düğme ve linkler parmakla rahat basılacak boyuta geldi.
 **Neden:** İnsanlar bir deneyimi en çok son anından hatırlıyor; gönderim anı soğuk ve hataya açıktı. Ayrıca bazı sayfalarda iki üç düğme aynı ağırlıkta olunca asıl adım ("Teklif Al") kayboluyordu.
 **Ne işe yaradı:** Talep bırakan kişi neyin olacağını biliyor, iki kez basıp çift talep gönderemiyor, bağlantı koparsa formu baştan doldurmuyor. Telefonda "Teklif Al" her an başparmağın altında; WhatsApp düğmesiyle çakışmıyor. Sayfalarda kayma yok. Önizlemede gerçek bir test talebi gönderildi.
-**Sırada:** Hakan'ın önizlemeye bakıp onaylaması ve satis@ kutusuna test mailinin düştüğünü teyit etmesi; onaydan sonra canlıya alma.
+**Sırada:** Hakan onayladı, aynı gün canlıya alındı ve canlıda kontrol edildi. Kalan: satis@ kutusuna test mailinin düştüğünün teyidi; ana sayfa akışı (G12) bu değişikliğin üstüne uyarlanacak.
 
 ### 2026-11-24 — V9: Envanter güncellendi — Ankara'dan bir ekran çıktı, Samsun'a bir ekran girdi (toplam aynı: 39.674)
 **Ne yapıldı:** Yeni envanter Excel'i işlendi ve canlıya alındı. Ankara'daki Beşevler metro çıkışı dijital ekranı envanterden çıktı (Ankara 2.945), Samsun'a Uçan Sinema dijital ekranı girdi (Samsun 1.165). Toplamlar değişmedi: **49 il · 21 mecra türü · 39.674 ünite · 45,1M aylık erişim**.
