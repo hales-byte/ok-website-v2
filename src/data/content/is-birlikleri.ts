@@ -8,7 +8,9 @@
  *
  * Logolar: public/logos/{dosyaAdi}.png (74 adet, dosya adları slug).
  * G3.2 (2026-07-07): 30 → 74 markaya çıkarıldı (Hakan'ın yeni logo paketi).
- *   - Ana sayfa: LogoMarquee TÜM logoları iki/üç zıt satırda akıtır (slice yok).
+ *   - Ana sayfa: G13 (2026-12-23) itibarıyla akan şerit yok; ANA_SAYFA_LOGOLARI
+ *     (24 marka, sabit ızgara). LogoMarquee bileşeni duruyor ama kullanılmıyor.
+ *   - /markalar: MARKA_LOGOLARI + ayrı başlık altında KAMU_SIYASI_LOGOLARI.
  *   - /markalar: LogoWall tam duvarı (74) gösterir.
  *   - V5 (2026-09-12): ana sayfadaki "X markanın tamamı" bağlantısı kaldırıldı;
  *     o bölümde yalnız logo akışı kalıyor.
@@ -127,6 +129,53 @@ export const IS_BIRLIKLERI_LOGOLARI: MarkaLogo[] = [
   { dosyaAdi: "iyi-parti", markaAdi: "İYİ Parti" },
   { dosyaAdi: "deva", markaAdi: "DEVA Partisi" },
 ];
+
+/**
+ * G13 (2026-12-23, Hakan onayı): kamu kurumu ve siyasi parti logoları ana
+ * sayfadan çıktı; /markalar'da ayrı başlık altında gösterilir. Bu küme yukarıdaki
+ * "Kamu / kurumsal-toplumsal referanslar" grubunun aynısıdır.
+ */
+const KAMU_SIYASI_DOSYALAR = new Set([
+  "cumhurbaskanligi-iletisim",
+  "kizilay",
+  "akp",
+  "chp",
+  "iyi-parti",
+  "deva",
+]);
+
+/** /markalar ana duvarı — kamu/siyasi grup hariç markalar */
+export const MARKA_LOGOLARI: MarkaLogo[] = IS_BIRLIKLERI_LOGOLARI.filter(
+  (l) => !KAMU_SIYASI_DOSYALAR.has(l.dosyaAdi)
+);
+
+/** /markalar ayrı başlık — kamu kurumları ve siyasi partiler */
+export const KAMU_SIYASI_LOGOLARI: MarkaLogo[] = IS_BIRLIKLERI_LOGOLARI.filter(
+  (l) => KAMU_SIYASI_DOSYALAR.has(l.dosyaAdi)
+);
+
+export const KAMU_SIYASI_METIN = {
+  baslik: "Kamu ve siyasi kampanyalar",
+  altMetin:
+    "Kamu kurumlarının ve siyasi partilerin açıkhava kampanyalarında da yer aldık.",
+} as const;
+
+/**
+ * G13 ana sayfa — sabit logo ızgarası için 24 tanınır marka (6×4).
+ * Seçim: tüketici, perakende, teknoloji, otomotiv ve finans karışık;
+ * kamu/siyasi grup yok. Sıra ızgaradaki sıradır.
+ */
+const ANA_SAYFA_SECIMI = [
+  "coca-cola", "pepsi", "eti", "algida", "turkcell", "vodafone",
+  "samsung", "bosch", "arcelik", "beko", "media-markt", "trendyol",
+  "getir", "migros", "bim", "a101", "sok", "ikea",
+  "decathlon", "adidas", "fiat", "togg", "akbank", "garanti-bbva",
+];
+export const ANA_SAYFA_LOGOLARI: MarkaLogo[] = ANA_SAYFA_SECIMI.map((d) => {
+  const logo = IS_BIRLIKLERI_LOGOLARI.find((l) => l.dosyaAdi === d);
+  if (!logo) throw new Error(`ANA_SAYFA_SECIMI: logo bulunamadı → ${d}`);
+  return logo;
+});
 
 /** İş birliği güven şeridi — 2 KPI. */
 export const IS_BIRLIKLERI_KPI: IsBirligiKPI[] = [

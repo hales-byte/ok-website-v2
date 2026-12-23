@@ -19,7 +19,9 @@ import { SectionHeader } from "@/components/SectionHeader";
 import { LogoWall } from "@/components/LogoWall";
 import {
   IS_BIRLIKLERI,
-  IS_BIRLIKLERI_LOGOLARI,
+  MARKA_LOGOLARI,
+  KAMU_SIYASI_LOGOLARI,
+  KAMU_SIYASI_METIN,
 } from "@/src/data/content/is-birlikleri";
 
 export const metadata: Metadata = sayfaMeta({
@@ -368,7 +370,21 @@ export default async function MarkalarPage() {
               subtitle={IS_BIRLIKLERI.altMetin}
             />
           </ScrollReveal>
-          <LogoWall logolar={IS_BIRLIKLERI_LOGOLARI} />
+          <LogoWall logolar={MARKA_LOGOLARI} />
+
+          {/* G13 (2026-12-23, Hakan onayı): kamu kurumu ve siyasi parti
+              logoları ayrı başlık altında — ana sayfadan çıkarıldılar. */}
+          <div className="space-y-6 pt-6 border-t border-[var(--color-border-subtle)]">
+            <div className="max-w-2xl space-y-2">
+              <h3 className="text-xl md:text-2xl font-bold">
+                {KAMU_SIYASI_METIN.baslik}
+              </h3>
+              <p className="text-[var(--color-text-secondary)]">
+                {KAMU_SIYASI_METIN.altMetin}
+              </p>
+            </div>
+            <LogoWall logolar={KAMU_SIYASI_LOGOLARI} />
+          </div>
         </div>
       </section>
 

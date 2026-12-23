@@ -1,23 +1,36 @@
+import Image from "next/image";
 import Link from "next/link";
-import { TOPLAM, sayiTr, erisimEtiketi } from "@/src/data/envanter";
 import type { Metadata } from "next";
+import { ArrowRight, ArrowUpRight, Mail, Phone } from "lucide-react";
 import { sayfaMeta } from "@/lib/seo";
-import { ArrowRight } from "lucide-react";
-import { ScrollReveal } from "@/components/ScrollReveal";
-import { CountUp } from "@/components/CountUp";
-import { FormatShowcase } from "@/components/FormatShowcase";
-import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
-import { CustomerProof } from "@/components/CustomerProof";
-import { Chevrons } from "@/components/Chevrons";
-import { SectionHeader } from "@/components/SectionHeader";
-import { LogoMarquee } from "@/components/LogoMarquee";
+import { ANA_MECRALAR } from "@/lib/formats";
+import {
+  TOPLAM,
+  sayiTr,
+  erisimEtiketi,
+  getIl,
+  getIller,
+  getIllerByFormat,
+  slugifyTr,
+} from "@/src/data/envanter";
+import { isStandalone, bolgeOfIl } from "@/src/data/bolgeler";
+import { getSehirFotolar } from "@/src/data/content/sehir-fotolar";
 import { HeroHarita } from "@/components/HeroHarita";
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
+import { IlDizini, type DizinIl } from "@/components/anasayfa/IlDizini";
 import { SSS_KISA_YOL } from "@/src/data/content/sss";
 import {
-  IS_BIRLIKLERI,
-  IS_BIRLIKLERI_LOGOLARI,
+  ANA_SAYFA_LOGOLARI,
   IS_BIRLIKLERI_KPI,
 } from "@/src/data/content/is-birlikleri";
+import {
+  AS_GIRIS,
+  AS_SAHADAN,
+  AS_MECRALAR,
+  AS_ILLER,
+  AS_REFERANSLAR,
+  AS_KAPANIS,
+} from "@/src/data/content/ana-sayfa";
 
 // Ana sayfa: layout default'unun template'ine düşmemesi için title.absolute kullan.
 // Layout'un title.template'i "%s | Objektif Kriter" — homepage'te çift "Objektif Kriter"
@@ -30,352 +43,332 @@ export const metadata: Metadata = sayfaMeta({
   path: "/",
 });
 
-function getStats() {
-  // TEK doğruluk kaynağı: src/data/envanter.json (Supabase kaldırıldı)
-  return { sehirSayisi: TOPLAM.il, mecraSayisi: TOPLAM.mecra, yuzSayisi: TOPLAM.unite };
+/** "{il}" gibi yer tutucuları doldurur — metinler içerik dosyasında, rakamlar envanterden */
+function doldur(metin: string, degerler: Record<string, string | number>): string {
+  return metin.replace(/\{(\w+)\}/g, (_, k: string) => String(degerler[k] ?? `{${k}}`));
 }
 
-const surec = [
-  {
-    num: "01",
-    title: "Sizi dinleyelim",
-    desc: "Hedefinizi, hedef kitlenizi ve mesajınızı anlıyoruz, ihtiyacınızı netleştiriyoruz. İlk açıkhava kampanyanız mı, yoksa reklam ajansı mısınız — ikisinde de sıfırdan birlikte planlıyoruz.",
-  },
-  {
-    num: "02",
-    title: "Planlayalım",
-    desc: "Şehir, mecra ve süreye göre lokasyon önerisi hazırlıyoruz.",
-  },
-  {
-    num: "03",
-    title: "Mesajınızı Taşıyalım",
-    desc: "Asım, montaj ve lojistiği biz yönetiyoruz; baskı için sizi doğru merkeze yönlendiriyor, gerektiğinde süreci de üstleniyoruz.",
-  },
-  {
-    num: "04",
-    title: "Yayın",
-    desc: "Yayın takibi, fotoğraf raporu ve performans değerlendirmesi.",
-  },
-];
+/** İl bağlantısı: standalone il → kendi sayfası, taşınan il → bölge sayfası (/envanter ile aynı kural) */
+function ilHref(slug: string): string {
+  if (isStandalone(slug)) return `/sehir/${slug}`;
+  const b = bolgeOfIl(slug);
+  return b ? `/bolge/${b.slug}` : `/sehir/${slug}`;
+}
 
-export default async function Home() {
-  const stats = getStats();
+export default function Home() {
+  const R = {
+    il: TOPLAM.il,
+    unite: sayiTr(TOPLAM.unite),
+    mecra: TOPLAM.mecra,
+    erisim: erisimEtiketi(),
+  };
+
+  // Sahadan — manifestteki gerçek kareler (w/h manifestten; mecra etiketi manifestten)
+  const kareler = AS_SAHADAN.kareler.flatMap((k) => {
+    const foto = getSehirFotolar(k.il).find((f) => f.dosya === k.dosya);
+    const il = getIl(k.il);
+    // Manifestte olmayan kare derlemeyi durdurur (ızgara eksik kalmasın)
+    if (!foto || !il) throw new Error(`AS_SAHADAN: manifestte yok → ${k.il}/${k.dosya}`);
+    return [{ ...foto, il: il.il, href: ilHref(k.il), src: `/images/sehir/${k.il}/${foto.dosya}` }];
+  });
+
+  // Mecralar — 6 ana mecra, adet ve il sayısı envanterden, büyükten küçüğe
+  const mecralar = ANA_MECRALAR.map((m) => {
+    const iller = getIllerByFormat(m.key);
+    return {
+      key: m.key,
+      ad: m.name,
+      aciklama: m.tagline,
+      adet: iller.reduce((s, x) => s + x.adet, 0),
+      ilSayisi: iller.length,
+    };
+  }).sort((a, b) => b.adet - a.adet);
+  const digerMecraSayisi = Math.max(0, TOPLAM.mecra - ANA_MECRALAR.length);
+
+  // İl dizini (envanterdeki tüm iller) — büyükten küçüğe; eşitlikte Türkçe alfabetik.
+  // Alfabetik sırada yalnız havalimanı ekranı kalan iller (toplam 1-3) araya
+  // karışıp göze batıyordu; arama kutusu yine her ili bulur.
+  const dizin: DizinIl[] = getIller()
+    .map((il) => {
+      const slug = slugifyTr(il.il);
+      return { ad: il.il, href: ilHref(slug), toplam: il.toplam, toplamMetin: sayiTr(il.toplam) };
+    })
+    .sort((a, b) => b.toplam - a.toplam || a.ad.localeCompare(b.ad, "tr"));
+
+  const kpi = (i: number) => IS_BIRLIKLERI_KPI[i]?.deger ?? "";
 
   return (
     <>
       {/*
-       * AKIŞ (2026-11-24, Hakan: "ana sayfa akışını mantıklı hale getir"):
-       * Hero → Sayaçlar → Mecra vitrini (ne satıyoruz) → İş birlikleri (kimlerle)
-       * → 4 adımda yayında (nasıl) → Alt CTA. "Kim için biz?" kartları ana
-       * sayfadan çıktı — aynı üç yol üst menüde "Çözümler" altında. SSS kendi
-       * sayfasına (/sss) taşındı; üst menüde "Kurumsal" altında, alt CTA'da kısa yol.
+       * AKIŞ (G13, 2026-12-23 — Hakan: "hâlâ yapay zekâ üretimi ve amatör görünüyor"):
+       * Giriş (harita) → Sahadan (gerçek saha fotoğrafları) → Mecralar (envanter
+       * listesi) → İl dizini (arama) → Referanslar (sabit ızgara) → Kapanış
+       * (süreç + Satış ekibi). Metinler: src/data/content/ana-sayfa.ts.
+       * Kaldırılanlar (G12 sırasına göre): sayma animasyonlu rakam şeridi,
+       * FormatShowcase (yapay zekâ görselli kaydırmalı vitrin), akan logo
+       * şeridi + KPI kutusu, "4 adımda yayında" kartları, süs okları, renk
+       * geçişli başlıklar ve kayarak belirme animasyonları. Bileşen dosyaları
+       * (FormatShowcase, LogoMarquee, CountUp) silinmedi.
+       *
+       * NOT: "15 dakikada nasıl" mekanizma bölümü kaldırılmıştı (akıllı süreç +
+       * 3 kart). İleride yapay zeka destekli "Hakan K." isimli AI ajan ile
+       * mesajlaşma deneyimine evrilecek — Faz 4 kapsamı. Bkz: docs/roadmap.md.
        */}
-      {/* HERO — koyu bant (band-dark) + cyan mesh gradient */}
-      <section className="band-dark relative min-h-[92vh] flex items-center pt-12 pb-20 overflow-hidden">
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 -z-10 pointer-events-none overflow-hidden"
-        >
-          <div
-            className="absolute -top-40 -left-40 w-[600px] h-[600px] rounded-full opacity-40 blur-3xl"
-            style={{
-              background:
-                "radial-gradient(circle, rgba(0, 210, 255, 0.30) 0%, rgba(0, 210, 255, 0) 70%)",
-            }}
-          />
-          <div
-            className="absolute top-1/3 -right-40 w-[500px] h-[500px] rounded-full opacity-30 blur-3xl"
-            style={{
-              background:
-                "radial-gradient(circle, rgba(0, 204, 228, 0.35) 0%, rgba(0, 204, 228, 0) 70%)",
-            }}
-          />
-          <div
-            className="absolute -bottom-40 left-1/3 w-[700px] h-[700px] rounded-full opacity-25 blur-3xl"
-            style={{
-              background:
-                "radial-gradient(circle, rgba(3, 105, 161, 0.40) 0%, rgba(3, 105, 161, 0) 70%)",
-            }}
-          />
-          <div
-            className="absolute inset-0 opacity-[0.06]"
-            style={{
-              backgroundImage:
-                "linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)",
-              backgroundSize: "48px 48px",
-            }}
-          />
-        </div>
 
-        <div className="container-narrow w-full relative">
-          {/* G11: lg ve üstünde iki sütun — metin sol, il nabzı haritası sağ;
-              altında tek sütun, harita metnin altına iner. */}
+      {/* GİRİŞ — koyu bant; sol metin, sağ il nabzı haritası (G11) */}
+      <section className="band-dark relative overflow-hidden">
+        <div className="container-narrow w-full py-16 md:py-20 lg:py-24">
           <div className="grid gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-center">
-          <div className="max-w-5xl space-y-10 min-w-0">
-            <ScrollReveal direction="up" delay={0} duration={1000} priority>
-              <Chevrons count={6} width={280} />
-            </ScrollReveal>
-            <ScrollReveal direction="up" delay={60} duration={800} priority>
-              <div className="text-xs md:text-sm uppercase tracking-[0.2em] font-medium text-[var(--color-primary)]">
-                Türkiye genelinde açıkhava reklam
-              </div>
-            </ScrollReveal>
-            <ScrollReveal direction="up" delay={100} duration={1000} priority>
-              <h1 className="text-5xl md:text-7xl lg:text-5xl xl:text-6xl font-bold leading-[1.05] tracking-tight">
-                <span className="text-gradient">Doğru lokasyonda</span>,
-                <br />
-                <span className="text-gradient">Doğru zamanda</span>,
-                <br />
-                <span className="text-gradient">Doğru kitleye</span>.
-              </h1>
-            </ScrollReveal>
-
-            <ScrollReveal direction="up" delay={400} duration={1000} priority>
-              <p className="text-xl md:text-2xl text-[var(--color-text-secondary)] max-w-3xl leading-relaxed">
-                {stats.sehirSayisi} ilde billboard, raket ve LED ekran reklamı:{" "}
-                {stats.mecraSayisi} mecra türü, {sayiTr(stats.yuzSayisi)}{" "}
-                reklam ünitesiyle markanızın yanındayız.
+            <div className="min-w-0 space-y-8">
+              <p className="text-sm md:text-base text-[var(--color-text-muted)]">
+                {AS_GIRIS.slogan}
               </p>
-            </ScrollReveal>
-
-            <ScrollReveal direction="up" delay={700} duration={1000} priority>
-              <div className="flex flex-col sm:flex-row flex-wrap gap-4 pt-4">
+              <h1 className="text-4xl sm:text-5xl xl:text-6xl font-bold leading-[1.08] tracking-tight text-balance text-white">
+                {doldur(AS_GIRIS.baslikOnce, R)}{" "}
+                <span className="text-[var(--color-primary)] tabular-nums">
+                  {doldur(AS_GIRIS.baslikVurgu, R)}
+                </span>{" "}
+                {doldur(AS_GIRIS.baslikSonra, R)}
+              </h1>
+              <p className="max-w-xl text-lg md:text-xl leading-relaxed text-[var(--color-text-secondary)]">
+                {AS_GIRIS.altMetin}
+              </p>
+              <div className="flex flex-col gap-3 sm:flex-row">
                 <Link href="/teklif-al" className="btn-primary">
-                  Ücretsiz Mecra Planı Al
+                  {AS_GIRIS.birincilCta}
                   <ArrowRight size={18} />
                 </Link>
-                <a
-                  href="https://wa.me/905529185864?text=Merhaba%2C%20Objektif%20Kriter%20web%20sitesi%20%C3%BCzerinden%20yaz%C4%B1yorum.%20Reklam%20konusunda%20bilgi%20almak%20istiyorum."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-secondary"
-                  aria-label="WhatsApp ile yaz"
-                >
-                  <WhatsAppIcon size={18} />
-                  WhatsApp ile yaz
-                </a>
                 <Link href="/envanter" className="btn-secondary">
-                  Envanteri Gör
+                  {AS_GIRIS.ikincilCta}
                 </Link>
               </div>
-              <p className="pt-3 text-sm text-[var(--color-text-muted)]">
-                İlk kez mi açıkhava reklam düşünüyorsunuz? <span className="text-[var(--color-text-secondary)]">WhatsApp&apos;tan yazın, baskı yapmadan konuşalım.</span>
-              </p>
-            </ScrollReveal>
-          </div>
-
-          <ScrollReveal direction="fade" delay={500} duration={1200} priority className="min-w-0">
-            <HeroHarita />
-          </ScrollReveal>
-          </div>
-        </div>
-      </section>
-
-      {/* SAYAÇ — 4 KPI (G2) */}
-      <section className="border-y border-[var(--color-border-subtle)] bg-[var(--color-surface)]">
-        <div className="container-narrow py-20">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-10 md:gap-8">
-            <ScrollReveal direction="up" delay={0}>
-              <div className="text-center md:text-left">
-                <div className="text-4xl lg:text-6xl font-bold text-gradient">
-                  <CountUp end={stats.sehirSayisi} duration={1800} />
-                </div>
-                <div className="mt-3 text-sm uppercase tracking-widest text-[var(--color-text-muted)]">
-                  İl
-                </div>
+              <div className="space-y-1 border-t border-white/10 pt-5">
+                <p className="text-sm text-[var(--color-text-secondary)]">
+                  {doldur(AS_GIRIS.olgular, R)}
+                </p>
+                <p className="text-xs text-[var(--color-text-muted)]">{AS_GIRIS.dipnot}</p>
               </div>
-            </ScrollReveal>
-
-            <ScrollReveal direction="up" delay={120}>
-              <div className="text-center md:text-left">
-                <div className="text-4xl lg:text-6xl font-bold text-gradient">
-                  <CountUp end={stats.mecraSayisi} duration={1800} />
-                </div>
-                <div className="mt-3 text-sm uppercase tracking-widest text-[var(--color-text-muted)]">
-                  Mecra Türü
-                </div>
-              </div>
-            </ScrollReveal>
-
-            <ScrollReveal direction="up" delay={240}>
-              <div className="text-center md:text-left">
-                <div className="text-4xl lg:text-6xl font-bold text-gradient">
-                  <CountUp end={stats.yuzSayisi} formatTr duration={2200} />
-                </div>
-                <div className="mt-3 text-sm uppercase tracking-widest text-[var(--color-text-muted)]">
-                  Reklam Ünitesi
-                </div>
-              </div>
-            </ScrollReveal>
-
-            <ScrollReveal direction="up" delay={360}>
-              <div className="text-center md:text-left">
-                <div className="text-4xl lg:text-6xl font-bold text-gradient">
-                  {erisimEtiketi()}
-                </div>
-                <div className="mt-3 text-sm uppercase tracking-widest text-[var(--color-text-muted)]">
-                  Aylık Erişim*
-                </div>
-              </div>
-            </ScrollReveal>
-          </div>
-          <p className="mt-8 text-xs text-[var(--color-text-muted)] text-center md:text-left">
-            * Aylık erişim; il nüfusları (TÜİK ADNKS 2025) ve günlük şehir
-            ziyaretçileri üzerinden envantere bağlı hesaplanır.
-          </p>
-        </div>
-      </section>
-
-      {/* STICKY SCROLL MECRA SHOWCASE — 6 ana mecra + Diğer mecralarımız kartı (→ /mecralar) */}
-      <FormatShowcase />
-
-      {/* GÜÇLÜ İŞ BİRLİKLERİ — logo duvarı (G3) */}
-      <section className="relative overflow-hidden py-24 border-t border-[var(--color-border-subtle)] bg-[var(--color-surface)]/40">
-        {/* G3.1: arka planda yavaşça gezinen cyan ışımalar (hero diliyle) */}
-        <div
-          aria-hidden="true"
-          className="ok-glow pointer-events-none absolute -left-16 -top-24 h-[340px] w-[340px] rounded-full blur-3xl"
-          style={{
-            background:
-              "radial-gradient(circle, rgba(0, 210, 255, 0.20) 0%, rgba(0, 210, 255, 0) 70%)",
-            animation: "ok-glow-a 22s ease-in-out infinite",
-          }}
-        />
-        <div
-          aria-hidden="true"
-          className="ok-glow pointer-events-none absolute -bottom-32 -right-24 h-[400px] w-[400px] rounded-full blur-3xl"
-          style={{
-            background:
-              "radial-gradient(circle, rgba(3, 105, 161, 0.15) 0%, rgba(3, 105, 161, 0) 70%)",
-            animation: "ok-glow-b 28s ease-in-out infinite",
-          }}
-        />
-        <div className="container-narrow space-y-14">
-          <ScrollReveal direction="up">
-            <SectionHeader
-              eyebrow={IS_BIRLIKLERI.eyebrow}
-              title={IS_BIRLIKLERI.baslik}
-              subtitle={IS_BIRLIKLERI.altMetin}
-            />
-          </ScrollReveal>
-
-          {/* KPI ŞERİDİ — 2 öğe, ortalanmış */}
-          <ScrollReveal direction="up" delay={100}>
-            <div className="grid grid-cols-2 gap-8 md:gap-16 border-y border-[var(--color-border-subtle)] py-8 max-w-lg mx-auto">
-              {IS_BIRLIKLERI_KPI.map((kpi) => (
-                <div key={kpi.etiket} className="text-center">
-                  <div className="text-4xl md:text-5xl font-bold text-gradient">
-                    {kpi.deger}
-                  </div>
-                  <div className="mt-2 text-sm uppercase tracking-widest text-[var(--color-text-muted)]">
-                    {kpi.etiket}
-                  </div>
-                </div>
-              ))}
             </div>
-          </ScrollReveal>
-
-          {/* G3.1: LOGO AKIŞI — tüm logolar iki zıt satırda akar (20sn/24sn),
-              hover'da durur, reduced-motion'da statik ızgara */}
-          {/* V5 (2026-09-12, Hakan kararı): logo akışının altındaki
-              "X markanın tamamı → /markalar" bağlantısı kaldırıldı.
-              Bu bölümde yalnız logo akışı kalır. /markalar segment sayfası
-              ve menüdeki yeri DOKUNULMADAN durur (ana sayfadaki segment
-              kartları 2026-11-24'te kaldırıldı — üst menü "Çözümler"de).
-              V5-düzeltme: V5'te bağlantı bloğuyla birlikte LogoMarquee de
-              yanlışlıkla silinmişti; geri kondu. Bu satır BU BÖLÜMÜN TEK
-              İÇERİĞİ — silinmemeli. */}
-          <LogoMarquee logolar={IS_BIRLIKLERI_LOGOLARI} />
+            <div className="min-w-0">
+              <HeroHarita />
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* SOSYAL KANIT — lib/customers.ts boş ise otomatik gizlenir */}
-      <CustomerProof />
-
-      {/* SÜREÇ */}
-      <section className="py-24 border-t border-[var(--color-border-subtle)]">
-        <div className="container-narrow">
-          <ScrollReveal direction="up">
-            <div className="max-w-2xl mb-16">
-              <h2 className="text-3xl md:text-5xl font-bold leading-tight">
-                4 adımda yayında
-              </h2>
-              <p className="mt-4 text-lg text-[var(--color-text-secondary)]">
-                İlk konuşmadan yayına kadar her aşamada yanınızdayız.
-              </p>
-            </div>
-          </ScrollReveal>
-
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-            {surec.map((adim, i) => (
-              <ScrollReveal
-                key={adim.num}
-                direction="up"
-                delay={i * 120}
-                duration={700}
-              >
-                <div className="space-y-4">
-                  <div className="text-sm font-mono text-[var(--color-primary)]">
-                    {adim.num}
+      {/* SAHADAN — gerçek saha fotoğrafları (sehir-fotolar.ts manifesti) */}
+      <section className="py-16 md:py-24">
+        <div className="container-narrow space-y-8">
+          <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
+            <h2 className="text-3xl md:text-4xl font-bold">{AS_SAHADAN.baslik}</h2>
+            <p className="max-w-md text-[var(--color-text-secondary)]">{AS_SAHADAN.altMetin}</p>
+          </div>
+          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
+            {kareler.map((k) => (
+              <Link key={k.dosya} href={k.href} className="group block">
+                <figure className="m-0">
+                  <div className="relative aspect-[4/3] overflow-hidden bg-[var(--color-surface)]">
+                    <Image
+                      src={k.src}
+                      alt={`${k.il} — ${k.mecra} uygulaması`}
+                      fill
+                      sizes="(min-width: 1024px) 270px, 50vw"
+                      className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
                   </div>
-                  <h3 className="text-2xl font-bold">{adim.title}</h3>
-                  <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed">
-                    {adim.desc}
-                  </p>
-                </div>
-              </ScrollReveal>
+                  <figcaption className="pt-2 text-sm text-[var(--color-text-secondary)]">
+                    <span className="font-medium text-[var(--color-text-primary)]">{k.il}</span>
+                    {" · "}
+                    {k.mecra}
+                  </figcaption>
+                </figure>
+              </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/*
-       * NOT: "15 dakikada nasıl" mekanizma bölümü kaldırıldı (akıllı süreç +
-       * 3 kart: Brief otomatik özetleniyor / Hazır lokasyon paketleri /
-       * Karar veren kıdemli ekip). İleride yapay zeka destekli "Hakan K."
-       * isimli AI ajan ile mesajlaşma deneyimine evrilecek — Faz 4 kapsamı.
-       * Bkz: docs/roadmap.md.
-       */}
-
-      {/* ALT CTA */}
-      <section className="py-24 border-t border-[var(--color-border-subtle)] bg-[var(--color-surface)]/40">
-        <div className="container-narrow">
-          <ScrollReveal direction="up">
-            <div className="max-w-3xl mx-auto text-center space-y-8">
-              <h2 className="text-3xl md:text-5xl font-bold leading-tight">
-                Kampanyanız için{" "}
-                <span className="text-gradient">lokasyon planı</span> çıkaralım
-              </h2>
-              <p className="text-lg text-[var(--color-text-secondary)]">
-                Sektörünüze, hedefinize ve bütçenize uygun lokasyon önerilerini
-                mesai saatlerinde 15 dakika içinde alın.
-              </p>
-              <div className="pt-4 flex flex-col sm:flex-row gap-3 justify-center">
-                <Link href="/teklif-al" className="btn-primary">
-                  Teklif Al
-                  <ArrowRight size={18} />
-                </Link>
-                <a
-                  href="https://wa.me/905529185864?text=Merhaba%2C%20Objektif%20Kriter%20web%20sitesi%20%C3%BCzerinden%20yaz%C4%B1yorum."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-secondary"
+      {/* MECRALAR — envanter listesi (adet + il sayısı envanterden) */}
+      <section className="border-t border-[var(--color-border-subtle)] py-16 md:py-24">
+        <div className="container-narrow grid gap-10 lg:grid-cols-12">
+          <div className="space-y-4 lg:col-span-4">
+            <h2 className="text-3xl md:text-4xl font-bold">{AS_MECRALAR.baslik}</h2>
+            <p className="text-[var(--color-text-secondary)]">{AS_MECRALAR.altMetin}</p>
+            <Link
+              href="/mecralar"
+              className="inline-flex min-h-11 items-center gap-1.5 font-medium text-[var(--color-primary)] hover:underline underline-offset-4"
+            >
+              {doldur(AS_MECRALAR.digerLink, { sayi: digerMecraSayisi })}
+              <ArrowRight size={16} />
+            </Link>
+          </div>
+          <ul className="lg:col-span-8 border-t border-[var(--color-border-subtle)]">
+            {mecralar.map((m) => (
+              <li key={m.key} className="border-b border-[var(--color-border-subtle)]">
+                <Link
+                  href={`/mecralar#${m.key}`}
+                  className="group grid grid-cols-[1fr_auto] items-center gap-4 py-5"
                 >
-                  <WhatsAppIcon size={18} />
-                  WhatsApp ile yaz
-                </a>
+                  <span className="min-w-0">
+                    <span className="flex items-center gap-1.5 text-lg font-semibold text-[var(--color-text-primary)] group-hover:text-[var(--color-primary)]">
+                      {m.ad}
+                      <ArrowUpRight
+                        size={16}
+                        aria-hidden="true"
+                        className="opacity-0 transition-opacity group-hover:opacity-100"
+                      />
+                    </span>
+                    <span className="mt-0.5 block text-sm text-[var(--color-text-secondary)]">
+                      {m.aciklama}
+                    </span>
+                  </span>
+                  <span className="text-right">
+                    <span className="block text-2xl md:text-3xl font-bold tabular-nums text-[var(--color-text-primary)]">
+                      {sayiTr(m.adet)}
+                    </span>
+                    <span className="block text-sm text-[var(--color-text-muted)]">
+                      {m.ilSayisi} {AS_MECRALAR.ilEki}
+                    </span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* İL DİZİNİ — envanterdeki tüm iller, arama */}
+      <section className="border-t border-[var(--color-border-subtle)] bg-[var(--color-surface)] py-16 md:py-24">
+        <div className="container-narrow space-y-8">
+          <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+            <div className="max-w-2xl space-y-3">
+              <h2 className="text-3xl md:text-4xl font-bold">{doldur(AS_ILLER.baslik, R)}</h2>
+              <p className="text-[var(--color-text-secondary)]">{AS_ILLER.altMetin}</p>
+            </div>
+            <Link
+              href="/envanter"
+              className="inline-flex min-h-11 items-center gap-1.5 font-medium text-[var(--color-primary)] hover:underline underline-offset-4"
+            >
+              {AS_ILLER.haritaLink}
+              <ArrowRight size={16} />
+            </Link>
+          </div>
+          <IlDizini
+            iller={dizin}
+            aramaEtiketi={AS_ILLER.aramaEtiketi}
+            aramaYerTutucu={AS_ILLER.aramaYerTutucu}
+            sonucYok={AS_ILLER.sonucYok}
+            tumunuGoster={doldur(AS_ILLER.tumunuGoster, R)}
+          />
+        </div>
+      </section>
+
+      {/* REFERANSLAR — sabit logo ızgarası (kamu/siyasi grup /markalar'da) */}
+      <section className="border-t border-[var(--color-border-subtle)] py-16 md:py-24">
+        <div className="container-narrow space-y-10">
+          <div className="max-w-2xl space-y-3">
+            <h2 className="text-3xl md:text-4xl font-bold">{AS_REFERANSLAR.baslik}</h2>
+            <p className="text-[var(--color-text-secondary)]">
+              {doldur(AS_REFERANSLAR.altMetin, { ajans: kpi(0), marka: kpi(1) })}
+            </p>
+          </div>
+          <ul className="grid grid-cols-3 border-l border-t border-[var(--color-border-subtle)] md:grid-cols-4 lg:grid-cols-6">
+            {ANA_SAYFA_LOGOLARI.map((logo) => (
+              <li
+                key={logo.dosyaAdi}
+                className="flex h-20 items-center justify-center border-b border-r border-[var(--color-border-subtle)] px-3 md:h-24"
+                title={logo.markaAdi}
+              >
+                <div className="relative h-11 w-full max-w-[128px] md:h-14 md:max-w-[148px]">
+                  <Image
+                    src={`/logos/${logo.dosyaAdi}.png`}
+                    alt={logo.markaAdi}
+                    fill
+                    sizes="148px"
+                    className="object-contain"
+                  />
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* KAPANIŞ — süreç (somut) + Satış ekibi */}
+      <section className="border-t border-[var(--color-border-subtle)] py-16 md:py-24">
+        <div className="container-narrow grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-7">
+            <h2 className="text-3xl md:text-4xl font-bold">{AS_KAPANIS.surecBaslik}</h2>
+            <ol className="mt-8 border-t border-[var(--color-border-subtle)]">
+              {AS_KAPANIS.surec.map((adim, i) => (
+                <li
+                  key={adim.baslik}
+                  className="grid grid-cols-[2rem_1fr] gap-x-4 border-b border-[var(--color-border-subtle)] py-4 sm:grid-cols-[2rem_11rem_1fr]"
+                >
+                  <span className="pt-0.5 text-sm tabular-nums text-[var(--color-text-muted)]">
+                    {i + 1}
+                  </span>
+                  <span className="font-semibold text-[var(--color-text-primary)]">{adim.baslik}</span>
+                  <span className="col-start-2 text-sm text-[var(--color-text-secondary)] sm:col-start-3">
+                    {adim.metin}
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <div className="lg:col-span-5">
+            <div className="rounded-2xl border border-[var(--color-border-subtle)] bg-[var(--color-surface)] p-6 md:p-8 space-y-6">
+              <div className="space-y-2">
+                <h2 className="text-2xl md:text-3xl font-bold">{AS_KAPANIS.ekipBaslik}</h2>
+                <p className="text-[var(--color-text-secondary)]">{AS_KAPANIS.ekipMetin}</p>
               </div>
-              <p className="text-sm text-[var(--color-text-muted)]">
+              <Link href="/teklif-al" className="btn-primary w-full justify-center">
+                {AS_KAPANIS.teklifCta}
+                <ArrowRight size={18} />
+              </Link>
+              <ul className="space-y-1 text-[15px]">
+                <li>
+                  <a
+                    href={`mailto:${AS_KAPANIS.eposta}`}
+                    className="flex min-h-11 items-center gap-3 text-[var(--color-text-primary)] hover:text-[var(--color-primary)]"
+                  >
+                    <Mail size={18} aria-hidden="true" className="shrink-0 text-[var(--color-text-muted)]" />
+                    <span className="min-w-0 [overflow-wrap:anywhere]">{AS_KAPANIS.eposta}</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={AS_KAPANIS.telefonHref}
+                    className="flex min-h-11 items-center gap-3 text-[var(--color-text-primary)] hover:text-[var(--color-primary)]"
+                  >
+                    <Phone size={18} aria-hidden="true" className="shrink-0 text-[var(--color-text-muted)]" />
+                    {AS_KAPANIS.telefonGorunen}
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={AS_KAPANIS.whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex min-h-11 items-center gap-3 text-[var(--color-text-primary)] hover:text-[var(--color-primary)]"
+                  >
+                    <WhatsAppIcon size={18} className="shrink-0 text-[var(--color-text-muted)]" />
+                    {AS_KAPANIS.whatsappEtiket}
+                  </a>
+                </li>
+              </ul>
+              <p className="border-t border-[var(--color-border-subtle)] pt-4 text-sm text-[var(--color-text-muted)]">
                 {SSS_KISA_YOL.oncesi}{" "}
                 <Link
                   href="/sss"
-                  className="font-medium text-[var(--color-primary-deep)] underline-offset-4 hover:underline"
+                  className="font-medium text-[var(--color-primary)] underline-offset-4 hover:underline"
                 >
                   {SSS_KISA_YOL.link}
                 </Link>
               </p>
             </div>
-          </ScrollReveal>
+          </div>
         </div>
       </section>
     </>

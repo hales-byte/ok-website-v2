@@ -14,6 +14,12 @@
 
 ---
 
+### 2026-12-23 — G13: Ana sayfa gerçek fotoğraf ve gerçek rakamlarla yeniden kuruldu (önizlemede)
+**Ne yapıldı:** Ana sayfa baştan kurgulandı: giriş → sahadan gerçek kampanya fotoğrafları → mecralar ve gerçek adetleri → 49 il listesi (aramalı) → birlikte çalıştığımız markalar → nasıl çalışıyoruz + satış ekibi. Yapay zekâ ile üretilmiş mecra görselleri, aynı rakamları tekrar eden sayaç şeridi ve hazır şablon görünümlü bölümler çıktı. Siyasi parti logoları ana sayfadan /markalar'daki "Kamu ve siyasi kampanyalar" başlığına taşındı.
+**Neden:** Hakan sayfanın "yapay zekâ üretimi ve amatör" göründüğünü söyledi; gerçek saha fotoğrafları sitede vardı ama ana sayfada kullanılmıyordu.
+**Ne işe yaradı:** Sayfa yaklaşık %29 kısaldı; ziyaretçi ilk ekranlarda gerçek kampanyaları ve hangi ilde kaç ünite olduğunu görüyor. Tüm rakamlar envanterden geliyor.
+**Sırada:** Hakan önizlemeyi onaylarsa D2 ile birlikte canlıya alınır.
+
 ### 2026-12-23 — D2: Denetimde çıkan sorunlar düzeltildi (ÖNİZLEMEDE)
 **Ne yapıldı:** Teklif formu klavyeyle kullanılırken kendi kendine gitmiyor; tablette kesilen rakamlar ve yana kayan sayfalar düzeldi; sitenin altyapısı güncellendi; kanıtlayamayacağımız iddialar ve birbiriyle çelişen yanıt süreleri düzeltildi.
 **Neden:** 23 Aralık denetiminde müşteriyi yanıltabilecek veya talep kaybettirebilecek noktalar bulundu.

@@ -79,7 +79,10 @@ export default function MecralarPage() {
                 return (
                   <div
                     key={mecra.key}
-                    className="flex flex-col gap-3 rounded-xl border border-[var(--color-border-subtle)] bg-[var(--color-surface)] p-5"
+                    // G13: ana sayfadaki mecra listesi /mecralar#<key> ile buraya iner (scroll-mt-36:
+                    // üst menü + ScrollReveal kaymasından sonra kart başlığı görünür kalsın)
+                    id={mecra.key}
+                    className="scroll-mt-36 flex flex-col gap-3 rounded-xl border border-[var(--color-border-subtle)] bg-[var(--color-surface)] p-5"
                   >
                     <div className="flex items-center gap-3">
                       <div className="w-10 h-10 rounded-lg bg-[var(--color-primary)]/10 flex items-center justify-center shrink-0">
