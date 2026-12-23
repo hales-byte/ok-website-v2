@@ -14,17 +14,17 @@
 
 ---
 
-### 2026-12-23 — G13: Ana sayfa gerçek fotoğraf ve gerçek rakamlarla yeniden kuruldu (önizlemede)
+### 2026-12-23 — G13: Ana sayfa gerçek fotoğraf ve gerçek rakamlarla yeniden kuruldu (CANLI)
 **Ne yapıldı:** Ana sayfa baştan kurgulandı: giriş → sahadan gerçek kampanya fotoğrafları → mecralar ve gerçek adetleri → 49 il listesi (aramalı) → birlikte çalıştığımız markalar → nasıl çalışıyoruz + satış ekibi. Yapay zekâ ile üretilmiş mecra görselleri, aynı rakamları tekrar eden sayaç şeridi ve hazır şablon görünümlü bölümler çıktı. Siyasi parti logoları ana sayfadan /markalar'daki "Kamu ve siyasi kampanyalar" başlığına taşındı.
 **Neden:** Hakan sayfanın "yapay zekâ üretimi ve amatör" göründüğünü söyledi; gerçek saha fotoğrafları sitede vardı ama ana sayfada kullanılmıyordu.
 **Ne işe yaradı:** Sayfa yaklaşık %29 kısaldı; ziyaretçi ilk ekranlarda gerçek kampanyaları ve hangi ilde kaç ünite olduğunu görüyor. Tüm rakamlar envanterden geliyor.
-**Sırada:** Hakan önizlemeyi onaylarsa D2 ile birlikte canlıya alınır.
+**Sırada:** Hakan aynı akşam onayladı; D2 ile birlikte canlıya alındı ve canlı sitede kontrol edildi.
 
-### 2026-12-23 — D2: Denetimde çıkan sorunlar düzeltildi (ÖNİZLEMEDE)
+### 2026-12-23 — D2: Denetimde çıkan sorunlar düzeltildi (CANLI)
 **Ne yapıldı:** Teklif formu klavyeyle kullanılırken kendi kendine gitmiyor; tablette kesilen rakamlar ve yana kayan sayfalar düzeldi; sitenin altyapısı güncellendi; kanıtlayamayacağımız iddialar ve birbiriyle çelişen yanıt süreleri düzeltildi.
 **Neden:** 23 Aralık denetiminde müşteriyi yanıltabilecek veya talep kaybettirebilecek noktalar bulundu.
 **Ne işe yaradı:** Müşteri talebini özeti görerek kendisi gönderiyor, verdiğimiz söz mesai saatlerimizle uyuşuyor, bilinen altyapı açıkları kapandı.
-**Sırada:** Hakan önizlemeye bakıp onaylarsa canlıya alınacak.
+**Sırada:** Önce yeni ana sayfa düzeninin (G12) üstüne oturtuldu, sonra Hakan'ın onayıyla yeni ana sayfayla (G13) birlikte canlıya alındı.
 
 ### 2026-12-23 — G12: Ana sayfa sadeleşti, SSS kendi sayfasına taşındı (CANLI)
 **Ne yapıldı:** Ana sayfa artık şu sırayla akıyor: giriş → rakamlar → mecralarımız → çalıştığımız markalar → 4 adımda yayında → teklif çağrısı. "Kim için biz?" kartları ana sayfadan çıktı (aynı üç sayfa üst menüde "Çözümler" altında duruyor), Sıkça Sorulan Sorular kendi sayfasına taşındı ve üst menüye "Kurumsal" adında yeni bir açılır menü geldi (Hakkımızda · SSS · İletişim).
