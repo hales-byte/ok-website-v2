@@ -15,7 +15,7 @@ import {
   ShieldOff,
 } from "lucide-react";
 import type { FormState, FormAction } from "../types";
-import { isValidEmail, isValidPhone } from "../validation";
+import { isValidAdSoyad, isValidEmail, isValidPhone } from "../validation";
 
 type Step5IletisimProps = {
   state: FormState;
@@ -45,7 +45,7 @@ export function Step5Iletisim({ state, dispatch }: Step5IletisimProps) {
   const adsoyadValid =
     state.iletisim.adsoyad.trim().length === 0
       ? null
-      : state.iletisim.adsoyad.trim().split(/\s+/).length >= 2;
+      : isValidAdSoyad(state.iletisim.adsoyad);
 
   const emailValid =
     state.iletisim.email.trim().length === 0
@@ -56,6 +56,9 @@ export function Step5Iletisim({ state, dispatch }: Step5IletisimProps) {
     state.iletisim.telefon.trim().length === 0
       ? null
       : isValidPhone(state.iletisim.telefon);
+
+  // Hatalı telefon varken bölüm kapatılamaz; yoksa "Devam" nedensiz kilitli görünür.
+  const opsiyonelAcik = showOptional || telefonValid === false;
 
   // Ajans-spesifik mini blok yalnızca segment === "ajans" iken görünür.
   // Üç bilgi (müşteri marka, kreatif durumu, doğrudan iletişim tercihi)
@@ -76,8 +79,8 @@ export function Step5Iletisim({ state, dispatch }: Step5IletisimProps) {
                 Ajansa özel kısa bilgi
               </h3>
               <p className="text-xs text-[var(--color-text-secondary)] mt-1 leading-relaxed">
-                Üç soruyla teklifinizi triage ekibimize doğrudan
-                yönlendirelim. Hepsi opsiyonel.
+                Üç kısa soru, satış ekibimizin teklifinizi daha hızlı
+                hazırlamasını sağlar. Hepsi opsiyonel.
               </p>
             </div>
           </div>
@@ -266,20 +269,20 @@ export function Step5Iletisim({ state, dispatch }: Step5IletisimProps) {
       <div className="pt-2">
         <button
           type="button"
-          onClick={() => setShowOptional(!showOptional)}
+          onClick={() => setShowOptional(!opsiyonelAcik)}
           className="flex items-center gap-2 text-sm text-[var(--color-primary)] hover:text-[var(--color-primary-hover)] font-medium transition-colors"
-          aria-expanded={showOptional}
+          aria-expanded={opsiyonelAcik}
         >
           <ChevronDown
             size={16}
             className={`transition-transform duration-300 ${
-              showOptional ? "rotate-180" : ""
+              opsiyonelAcik ? "rotate-180" : ""
             }`}
           />
-          {showOptional ? "Daha az bilgi" : "Daha fazla bilgi (opsiyonel)"}
+          {opsiyonelAcik ? "Daha az bilgi" : "Daha fazla bilgi (opsiyonel)"}
         </button>
 
-        {showOptional && (
+        {opsiyonelAcik && (
           <div className="mt-5 space-y-5 animate-fadeIn">
             {/* TELEFON */}
             <FieldWrapper

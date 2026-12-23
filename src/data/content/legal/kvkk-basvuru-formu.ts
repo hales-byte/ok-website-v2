@@ -63,10 +63,7 @@ export const KVKK_BASVURU_FORMU: LegalDoc = {
 
     { tip: "h2", metin: "3. Talebin Açıklaması ve Yanıt Yöntemi" },
     { tip: "p", icerik: [d("Talebinize ilişkin açıklama:")] },
-    {
-      tip: "p",
-      icerik: [d("_______________________________________________________________")],
-    },
+    { tip: "yaziAlani" },
     {
       tip: "p",
       icerik: [

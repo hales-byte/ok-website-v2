@@ -98,6 +98,14 @@ export function LegalIcerik({ doc }: { doc: LegalDoc }) {
                 <Satir metin={blok.icerik} />
               </blockquote>
             );
+          case "yaziAlani":
+            return (
+              <div
+                key={i}
+                aria-hidden="true"
+                className="h-8 border-b border-[var(--color-text-muted)]"
+              />
+            );
           case "tablo":
             return (
               <div key={i} className="overflow-x-auto">

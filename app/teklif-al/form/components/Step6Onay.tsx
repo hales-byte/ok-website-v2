@@ -271,7 +271,7 @@ function SummaryRow({
       <button
         type="button"
         onClick={() => dispatch({ type: "GO_TO_STEP", step: stepNumber })}
-        className="opacity-0 group-hover:opacity-100 text-xs text-[var(--color-primary)] hover:text-[var(--color-primary-hover)] flex items-center gap-1 shrink-0 transition-opacity"
+        className="text-xs text-[var(--color-primary)] hover:text-[var(--color-primary-hover)] flex items-center gap-1 shrink-0 transition-colors"
         aria-label={`${label} bilgisini düzenle`}
       >
         <Edit3 size={12} />

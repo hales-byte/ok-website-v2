@@ -34,7 +34,7 @@ export function getBolgeSSS(bolgeSlug: string): SSSMaddesi[] {
     },
     {
       soru: `${bolge} bölgesi için teklifi ne kadar sürede alırım?`,
-      cevap: `Teklif formundan hedef ilinizi ve bütçenizi bırakın; satış uzmanımız 15 dakika içinde ${bolge} özelinde lokasyon planı ve teklifle döner.`,
+      cevap: `Teklif formundan hedef ilinizi ve bütçenizi bırakın; satış uzmanımız mesai saatlerinde 15 dakika içinde ${bolge} özelinde lokasyon planı ve teklifle döner.`,
     },
   ];
 }

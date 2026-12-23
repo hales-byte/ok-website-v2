@@ -145,7 +145,7 @@ export default async function SehirPage({
         <div className="container-narrow py-16">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="text-center md:text-left">
-              <div className="text-5xl md:text-6xl font-bold text-gradient">
+              <div className="text-5xl lg:text-6xl font-bold text-gradient">
                 {sayiTr(il.toplam)}
               </div>
               <div className="mt-2 text-sm uppercase tracking-widest text-[var(--color-text-muted)]">
@@ -153,7 +153,7 @@ export default async function SehirPage({
               </div>
             </div>
             <div className="text-center md:text-left">
-              <div className="text-5xl md:text-6xl font-bold text-gradient">
+              <div className="text-5xl lg:text-6xl font-bold text-gradient">
                 {mecraSayisi}
               </div>
               <div className="mt-2 text-sm uppercase tracking-widest text-[var(--color-text-muted)]">
@@ -161,7 +161,7 @@ export default async function SehirPage({
               </div>
             </div>
             <div className="text-center md:text-left">
-              <div className="text-5xl md:text-6xl font-bold text-gradient">
+              <div className="text-5xl lg:text-6xl font-bold text-gradient">
                 {erisimEtiket}
               </div>
               <div className="mt-2 text-sm uppercase tracking-widest text-[var(--color-text-muted)]">
@@ -347,7 +347,7 @@ export default async function SehirPage({
               <span className="text-gradient">teklif</span> alın
             </h2>
             <p className="text-lg text-[var(--color-text-secondary)]">
-              Hedefinize ve bütçenize uygun {sehir} lokasyonlarını 15 dakika
+              Hedefinize ve bütçenize uygun {sehir} lokasyonlarını mesai saatlerinde 15 dakika
               içinde önerelim.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">

@@ -298,7 +298,7 @@ export function FormatShowcase() {
                 </div>
                 <p className="flex items-center gap-1.5 text-xs text-[var(--color-text-muted)] animate-ctaRevealLate">
                   <Clock size={11} aria-hidden="true" />
-                  15 dakika içinde yanıt
+                  Mesai içinde 15 dakikada yanıt
                 </p>
               </div>
             </div>
@@ -381,7 +381,7 @@ export function FormatShowcase() {
                   </div>
                   <p className="flex items-center gap-1.5 text-xs text-[var(--color-text-muted)]">
                     <Clock size={11} aria-hidden="true" />
-                    15 dakika içinde yanıt
+                    Mesai içinde 15 dakikada yanıt
                   </p>
                 </div>
               </div>

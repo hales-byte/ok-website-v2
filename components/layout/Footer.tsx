@@ -89,9 +89,9 @@ export function Footer() {
   return (
     <footer className="band-dark mobil-cta-bosluk border-t border-[var(--color-border-subtle)] mt-24">
       <div className="container-narrow py-16">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8">
           {/* Sol: Logo + tanıtım */}
-          <div className="md:col-span-4 space-y-6">
+          <div className="lg:col-span-3 space-y-6">
             {/* Koyu bant → marka kiti negatif varyantı (beyaz yazı, cyan oklar) */}
             <Logo size="sm" href={null} negatif />
             <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed max-w-sm">
@@ -131,7 +131,7 @@ export function Footer() {
           </div>
 
           {/* Orta: Sayfalar */}
-          <div className="md:col-span-2 space-y-4">
+          <div className="lg:col-span-2 space-y-4">
             <h4 className="text-sm font-semibold text-[var(--color-text-primary)] uppercase tracking-wider">
               Sayfalar
             </h4>
@@ -150,7 +150,7 @@ export function Footer() {
           </div>
 
           {/* Orta: Mecralar */}
-          <div className="md:col-span-2 space-y-4">
+          <div className="lg:col-span-2 space-y-4">
             <h4 className="text-sm font-semibold text-[var(--color-text-primary)] uppercase tracking-wider">
               Mecralar
             </h4>
@@ -171,7 +171,7 @@ export function Footer() {
           {/* Orta: Bölgeler — 7 bölge sayfasının tek kalıcı giriş noktası
               (hub-spoke: buradan bölge → il sayfalarına iniliyor). Liste
               src/data/bolge-config.json'dan gelir; il linki eklenmez. */}
-          <div className="md:col-span-2 space-y-4">
+          <div className="lg:col-span-2 space-y-4">
             <h4 className="text-sm font-semibold text-[var(--color-text-primary)] uppercase tracking-wider">
               Bölgeler
             </h4>
@@ -190,7 +190,7 @@ export function Footer() {
           </div>
 
           {/* Sağ: İletişim */}
-          <div className="md:col-span-2 space-y-4">
+          <div className="lg:col-span-3 space-y-4">
             <h4 className="text-sm font-semibold text-[var(--color-text-primary)] uppercase tracking-wider">
               İletişim
             </h4>
@@ -201,7 +201,7 @@ export function Footer() {
                   className="flex items-start gap-2 text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] transition-colors"
                 >
                   <Mail size={16} className="mt-0.5 shrink-0" />
-                  <span>satis@objektifkriter.com.tr</span>
+                  <span className="min-w-0 [overflow-wrap:anywhere]">satis@objektifkriter.com.tr</span>
                 </a>
               </li>
               <li>

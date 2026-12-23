@@ -7,7 +7,7 @@ import { WizardIskelet } from "./form/components/WizardIskelet";
 export const metadata: Metadata = sayfaMeta({
   title: "Teklif Al",
   description:
-    "OOH reklam kampanyanız için 15 dakika içinde özel lokasyon planı ve teklif. Şehir, mecra ve bütçenizi paylaşın.",
+    "OOH reklam kampanyanız için mesai saatlerinde 15 dakika içinde özel lokasyon planı ve teklif. Şehir, mecra ve bütçenizi paylaşın.",
   path: "/teklif-al",
 });
 

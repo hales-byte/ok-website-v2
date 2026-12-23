@@ -23,7 +23,7 @@ export const GONDERIM_METNI = {
 
 export const ONAY_KARTI = {
   baslik: "Talebiniz ulaştı",
-  aciklama: "15 dakika içinde Satış Uzmanımız sizinle iletişime geçecek.",
+  aciklama: "Satış uzmanımız mesai saatlerinde 15 dakika içinde, mesai dışında en geç ertesi iş günü sizinle iletişime geçecek.",
   siradaBaslik: "Sırada ne olacak?",
   sirada: [
     "Satış uzmanımız talebinizi inceler ve sizinle iletişime geçer.",

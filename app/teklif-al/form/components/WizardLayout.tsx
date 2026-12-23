@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, RotateCcw } from "lucide-react";
 import { TOTAL_STEPS } from "../types";
 import { useAltCubukYuksekligi } from "@/lib/alt-cubuk";
@@ -51,6 +51,16 @@ export function WizardLayout({
   const [ilkAdim] = useState(currentStep);
   const [adimDegisti, setAdimDegisti] = useState(false);
   if (!adimDegisti && currentStep !== ilkAdim) setAdimDegisti(true);
+
+  // Adım değişince odak yeni başlığa taşınır: ekran okuyucu adımı duyurur,
+  // klavye odağı eski düğmede kalıp yeni adımın düğmesine basmaz.
+  const baslikRef = useRef<HTMLHeadingElement>(null);
+  const oncekiAdim = useRef(currentStep);
+  useEffect(() => {
+    if (oncekiAdim.current === currentStep) return;
+    oncekiAdim.current = currentStep;
+    baslikRef.current?.focus({ preventScroll: true });
+  }, [currentStep]);
 
   // Alt gezinme çubuğunun yüksekliği → WhatsApp düğmesi üstüne kayar
   const altCubukRef = useRef<HTMLDivElement>(null);
@@ -121,10 +131,15 @@ export function WizardLayout({
       </div>
 
       {/* STEP CONTENT */}
-      <main className="flex-1 py-12 md:py-20">
+      {/* <main> değil: kök yerleşimde zaten bir <main> var */}
+      <div className="flex-1 py-12 md:py-20">
         <div className="container-narrow">
           <div className="max-w-2xl mb-12">
-            <h1 className="text-3xl md:text-5xl font-bold leading-tight tracking-tight">
+            <h1
+              ref={baslikRef}
+              tabIndex={-1}
+              className="text-3xl md:text-5xl font-bold leading-tight tracking-tight outline-none"
+            >
               {stepTitle}
             </h1>
             {stepSubtitle && (
@@ -138,7 +153,7 @@ export function WizardLayout({
             {children}
           </div>
         </div>
-      </main>
+      </div>
 
       {/* NAVIGATION — altta yapışkan */}
       <div
@@ -159,7 +174,7 @@ export function WizardLayout({
             </button>
 
             <div className="hidden md:flex items-center gap-3 text-xs text-[var(--color-text-muted)]">
-              <span className="flex items-center gap-1">
+              <span className={`flex items-center gap-1 ${isLastStep ? "invisible" : ""}`}>
                 <kbd className="px-2 py-0.5 bg-[var(--color-surface)] border border-[var(--color-border-subtle)] rounded font-mono text-[10px]">
                   Enter
                 </kbd>
@@ -169,6 +184,7 @@ export function WizardLayout({
 
             {isLastStep ? (
               <button
+                key="gonder"
                 type="button"
                 onClick={onSubmit}
                 disabled={!canGoForward || isSubmitting}
@@ -198,6 +214,7 @@ export function WizardLayout({
               </button>
             ) : (
               <button
+                key="devam"
                 type="button"
                 onClick={onForward}
                 disabled={!canGoForward || isSubmitting}

@@ -22,11 +22,11 @@ export const SSS_LISTESI: SSSMaddesi[] = [
   {
     soru: "Bir kampanya için ne kadar önceden rezervasyon yapmam gerekiyor?",
     cevap:
-      "Yoğun dönemlerde (kampanya, sezon başı, Ramazan ayı vb.) en az 2-3 hafta önceden, normal dönemlerde 7-10 gün önceden rezervasyon önerilir. Acil ihtiyaçlarınız için 48 saat içinde size dönüş yapabilir, uygunluk araştırması başlatabiliriz.",
+      "Yoğun dönemlerde (kampanya, sezon başı, Ramazan ayı vb.) en az 2-3 hafta önceden, normal dönemlerde 7-10 gün önceden rezervasyon önerilir. Acil ihtiyaçlarınızda mesai saatlerinde 15 dakika içinde dönüş yapar, uygunluk araştırmasını başlatırız.",
   },
   {
     soru: "Hangi şehirlerde hizmet veriyorsunuz?",
-    cevap: `Türkiye genelinde ${TOPLAM.il} ilde aktif olarak hizmet veriyoruz. Marmara, Ege, Akdeniz, İç Anadolu, Karadeniz, Doğu Anadolu ve Güneydoğu Anadolu olmak üzere 7 coğrafi bölgenin tamamını kapsayan Türkiye'nin en geniş Anadolu açıkhava ağına sahibiz. Listede olmayan şehirler için bize ulaşın — ağımıza ekleyebiliriz.`,
+    cevap: `Türkiye genelinde ${TOPLAM.il} ilde aktif olarak hizmet veriyoruz. Marmara, Ege, Akdeniz, İç Anadolu, Karadeniz, Doğu Anadolu ve Güneydoğu Anadolu olmak üzere 7 coğrafi bölgenin tamamını kapsayan bir açıkhava ağına sahibiz. Listede olmayan şehirler için bize ulaşın — ağımıza ekleyebiliriz.`,
   },
   {
     soru: "Kampanya süresi ne kadar olmalı?",
@@ -51,7 +51,7 @@ export const SSS_LISTESI: SSSMaddesi[] = [
   {
     soru: "Bütçeme uygun bir mecra önerisi nasıl alabilirim?",
     cevap:
-      "Teklif formundan bütçe aralığınızı, hedef şehir ve mecra tercihinizi belirterek bilgi bırakın. Satış uzmanımız 15 dakika içinde size dönüş yapar ve bütçenize uygun, en yüksek erişimli mecra karmasını sunar.",
+      "Teklif formundan bütçe aralığınızı, hedef şehir ve mecra tercihinizi belirterek bilgi bırakın. Satış uzmanımız mesai saatlerinde 15 dakika içinde size dönüş yapar ve bütçenize uygun, en yüksek erişimli mecra karmasını sunar.",
   },
   {
     soru: "Ödeme koşulları nelerdir?",

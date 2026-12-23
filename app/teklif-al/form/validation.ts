@@ -28,12 +28,19 @@ export function isStep4Valid(state: FormState): boolean {
   return state.butce !== null && state.zaman !== null;
 }
 
-// Adım 5: Ad soyad ve geçerli email var mı?
-export function isStep5Valid(state: FormState): boolean {
-  const adsoyad = state.iletisim.adsoyad.trim();
-  const email = state.iletisim.email.trim();
+/** Ad ve soyad: en az iki kelime (ekrandaki uyarıyla AYNI kural) */
+export function isValidAdSoyad(adsoyad: string): boolean {
+  return adsoyad.trim().split(/\s+/).filter(Boolean).length >= 2;
+}
 
-  return adsoyad.length >= 2 && EMAIL_REGEX.test(email);
+// Adım 5: Ad soyad + geçerli e-posta; telefon girildiyse o da geçerli olmalı.
+// Kural: ekranda kırmızı uyarı varken "Devam" açık kalmaz.
+export function isStep5Valid(state: FormState): boolean {
+  const { adsoyad, email, telefon } = state.iletisim;
+
+  return (
+    isValidAdSoyad(adsoyad) && isValidEmail(email) && isValidPhone(telefon.trim())
+  );
 }
 
 // Adım 6: Gönderime engel yok. KVKK bilgilendirme onayı isteğe bağlıdır

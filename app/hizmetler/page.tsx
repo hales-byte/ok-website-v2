@@ -51,7 +51,7 @@ export default function HizmetlerPage() {
                 </a>
               </div>
               <p className="text-xs text-[var(--color-text-muted)]">
-                Net teklif briefiniz üzerinden 15 dakikada hazırlanır.
+                Net teklif briefiniz üzerinden mesai saatlerinde 15 dakikada hazırlanır.
               </p>
             </div>
           </ScrollReveal>
@@ -98,7 +98,7 @@ export default function HizmetlerPage() {
             <section
               key={format.key}
               id={format.key}
-              className="py-20 md:py-28 scroll-mt-32"
+              className="py-20 md:py-28 scroll-mt-32 overflow-x-clip"
             >
               <div className="container-narrow">
                 <div
@@ -208,7 +208,7 @@ export default function HizmetlerPage() {
                       </div>
                       <p className="flex items-center gap-1.5 text-xs text-[var(--color-text-muted)] pt-1">
                         <Clock size={11} aria-hidden="true" />
-                        15 dakika içinde yanıt
+                        Mesai içinde 15 dakikada yanıt
                       </p>
                     </div>
                   </ScrollReveal>
@@ -276,7 +276,7 @@ export default function HizmetlerPage() {
                           </div>
                           <p className="flex items-center gap-1.5 text-xs text-[var(--color-text-muted)]">
                             <Clock size={11} aria-hidden="true" />
-                            15 dakika içinde yanıt
+                            Mesai içinde 15 dakikada yanıt
                           </p>
                         </div>
                       </div>

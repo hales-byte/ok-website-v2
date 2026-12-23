@@ -78,7 +78,7 @@ export function buildNotificationEmail(
     <div style="padding:24px 28px;background:linear-gradient(135deg,#0f766e 0%,#14b8a6 100%);color:#ffffff;">
       <div style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;opacity:0.85;">Objektif Kriter</div>
       <h1 style="margin:6px 0 0;font-size:22px;font-weight:600;line-height:1.3;">Yeni teklif talebi geldi</h1>
-      <div style="margin-top:6px;font-size:13px;opacity:0.9;">⏱ 15 dakika içinde geri dönüş vaadi var</div>
+      <div style="margin-top:6px;font-size:13px;opacity:0.9;">⏱ Mesai saatlerinde 15 dakika içinde geri dönüş vaadi var</div>
     </div>
 
     <div style="padding:24px 28px;">
@@ -160,7 +160,7 @@ export function buildNotificationEmail(
   // ─── Plain text fallback ───
   const text = [
     "YENİ TEKLİF TALEBİ",
-    "15 dakika içinde geri dönüş vaadi var.",
+    "Mesai saatlerinde 15 dakika içinde geri dönüş vaadi var.",
     "",
     "İLETİŞİM",
     `  Ad Soyad: ${payload.ad_soyad}`,

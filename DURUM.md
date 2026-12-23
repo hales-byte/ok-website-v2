@@ -2,7 +2,18 @@
 > Projenin hafızası budur. Her oturum sonunda güncellenir; her oturum başında okunur.
 > Bir dosyaya bakıp "neredeyiz?" sorusunun cevabını 30 saniyede almak için.
 
-**Son güncelleme:** 2026-11-29 · Claude (**M1 teklif hattı mikro-etkileşimleri — CANLI, `e001b15`.** Hakan onayı (29.11) → `onizleme/m1-teklif-etkilesim` push → v3 fast-forward → Vercel üretim derlemesi `dpl_8TUW…` READY. Canlı = origin/v3 = `e001b15` + bu kapanış notu. Önceki: V9 envanter CANLI `ad5e6fc`.)
+**Son güncelleme:** 2026-12-23 · Claude (**D2 denetim düzeltmeleri — ÖNİZLEMEDE**, dal `onizleme/d2-denetim-duzeltmeleri`; canlı hâlâ `b3bc8d2`, Hakan yayın onayı bekleniyor.)
+
+## D2 — 23.12 denetiminin düzeltmeleri (ÖNİZLEMEDE, yayın onayı bekliyor)
+- **Form:** Enter tuşu artık istemeden göndermiyor (dinleyici düğme/link odağını atlar, 6. adımda kısayol yok, Devam ve Gönder ayrı düğme) · uyarı varken Devam kapalı · yenilemede 5. adıma dönülür · "Düzenle" hep görünür · odak yeni başlığa taşınır.
+- **Görünüm:** sayaçlar `text-4xl lg:text-6xl` · footer md'de 2 sütun, lg'de 3+2+2+2+3 · /hizmetler ve KVKK başvuru formu telefonda taşmıyor.
+- **Güvenlik:** next 16.2.10 → 16.5.3, zod 4.6.7 (`npm audit` 0) · `lib/istek-siniri.ts`: IP başına 10 dakikada 5 deneme (sunucu belleğinde; dağıtık saldırıyı kesmez).
+- **Metin:** "lider" ve "en geniş ağ" iddiaları kalktı · yanıt sözü: mesai saatlerinde 15 dakika, dışında en geç ertesi iş günü · "otomatik onay yanıtı" cümlesi silindi.
+- **SEO:** robots'ta `/_next/` açıldı · Totem il sayfaları 308 (sitemap 131 → 129) · LocalBusiness adı + resmi unvan · /envanter React #418 giderildi.
+- **Doğrulama:** build ✓ · check:envanter ✓ · 21 sayfa × 6 genişlikte taşma/kırpılma 0 · klavye senaryolarında istem dışı gönderim 0.
+- **Açık:** v3'e alma onayı · 86 il×mecra sayfası (Search Console verisi gerekli) · G12 bu paketin üstüne uyarlanmalı.
+
+> Önceki güncelleme: 2026-11-29 · Claude (**M1 teklif hattı mikro-etkileşimleri — CANLI, `e001b15`.** Hakan onayı (29.11) → `onizleme/m1-teklif-etkilesim` push → v3 fast-forward → Vercel üretim derlemesi `dpl_8TUW…` READY. Canlı = origin/v3 = `e001b15` + bu kapanış notu. Önceki: V9 envanter CANLI `ad5e6fc`.)
 
 
 ## M1 — teklif hattı mikro-etkileşimleri (CANLI, commit `e001b15`)

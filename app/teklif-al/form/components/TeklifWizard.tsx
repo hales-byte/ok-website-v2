@@ -35,6 +35,9 @@ import { OnayKarti } from "./OnayKarti";
 import { HataKutusu } from "./HataKutusu";
 import { HATA_KUTUSU } from "@/src/data/content/teklif-etkilesim";
 
+/** Ad/e-posta adımı — bu bilgiler tarayıcıda saklanmaz, geri dönüşte tekrar sorulur */
+const ILETISIM_ADIMI = 5;
+
 /**
  * Multi-step form wizard'ın ana orchestration bileşeni.
  * UX iyileştirmeleri:
@@ -97,7 +100,9 @@ export function TeklifWizard() {
             ...saved,
             sehirler: mergedSehirler,
             formatlar: mergedFormatlar,
-            currentStep: stepFromUrl,
+            // İletişim bilgileri KVKK gereği saklanmaz; yenilenen 6. adım
+            // eksik kalır → kullanıcı bilgilerini gireceği 5. adıma döner.
+            currentStep: Math.min(stepFromUrl, ILETISIM_ADIMI),
           },
         });
       } else {
@@ -183,7 +188,10 @@ export function TeklifWizard() {
 
   const handleResumeFromBanner = useCallback(() => {
     if (resumeData) {
-      dispatch({ type: "GO_TO_STEP", step: resumeData.currentStep });
+      dispatch({
+        type: "GO_TO_STEP",
+        step: Math.min(resumeData.currentStep, ILETISIM_ADIMI),
+      });
     }
     setShowBanner(false);
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -240,13 +248,16 @@ export function TeklifWizard() {
       if (target.tagName === "TEXTAREA") return;
 
       if (e.key === "Enter" && !e.shiftKey) {
-        if (target.tagName === "INPUT") return;
-        if (isCurrentStepValid(state) && !state.submitting) {
-          if (state.currentStep === TOTAL_STEPS) {
-            handleSubmit();
-          } else {
-            dispatch({ type: "NEXT_STEP" });
-          }
+        // Basılı tutulan Enter adımları zincirleme geçmesin.
+        if (e.repeat) return;
+        // Odak bir düğme/link/form alanındaysa Enter o öğenin kendi işidir.
+        // (Aksi halde aynı tuş hem adımı ilerletip hem yeni adımın düğmesine
+        // basıyor, "Geri"/"Düzenle"/KVKK linkinde bile form gönderiliyordu.)
+        if (target.closest("a, button, input, select, textarea, [role='button']")) return;
+        // Son adımda klavye kısayolu YOK: gönderim yalnız "Talebi Gönder"
+        // düğmesiyle, özet ve KVKK metni görüldükten sonra yapılır.
+        if (state.currentStep < TOTAL_STEPS && isCurrentStepValid(state)) {
+          handleForward();
         }
       } else if (e.key === "Escape" && state.currentStep > 1) {
         dispatch({ type: "PREV_STEP" });
@@ -255,7 +266,7 @@ export function TeklifWizard() {
 
     window.addEventListener("keydown", handleKey);
     return () => window.removeEventListener("keydown", handleKey);
-  }, [state, handleSubmit]);
+  }, [state, handleForward]);
 
   // ─── RENDER ───
   // Sunucu HTML'iyle aynı iskelet — hydration sırasında görünüm sıçramaz.
@@ -274,7 +285,7 @@ export function TeklifWizard() {
       {/* RESUME BANNER — yarım kalan formdan haber */}
       {showBanner && resumeData && (
         <ResumeBanner
-          step={resumeData.currentStep}
+          step={Math.min(resumeData.currentStep, ILETISIM_ADIMI)}
           ageHours={resumeData.ageHours}
           completedSteps={resumeData.completedSteps}
           totalSteps={TOTAL_STEPS}

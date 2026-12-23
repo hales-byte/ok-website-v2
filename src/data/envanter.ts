@@ -72,7 +72,7 @@ export const FORMAT_PAGE_KEY: Record<string, string | null> = {
   "LED": "led",
   "GIANTBOARD": "giantboard",
   "POLE BANNER": "pole-banner",
-  "TOTEM": "totem",
+  "TOTEM": null, // lib/formats ANA_MECRALAR'da yok → sayfa üretilirse boş yönlendirme olur
   "ALINLIK": null,
   "LUNA": null,
   "BILLBOARD PLUS": null,

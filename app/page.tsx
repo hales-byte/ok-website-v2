@@ -32,7 +32,7 @@ export const metadata: Metadata = sayfaMeta({
   title: `Objektif Kriter — Türkiye OOH Reklam | ${TOPLAM.il} İl, ${sayiTr(TOPLAM.unite)} Reklam Ünitesi`,
   absolute: true,
   description:
-    `Doğru lokasyonda, doğru zamanda, doğru kitleye. Türkiye'nin ${TOPLAM.il} ilinde ${sayiTr(TOPLAM.unite)} reklam ünitesi ile billboard, CLP, megalight ve dijital OOH reklam çözümleri. 15 dakika içinde teklif.`,
+    `Doğru lokasyonda, doğru zamanda, doğru kitleye. Türkiye'nin ${TOPLAM.il} ilinde ${sayiTr(TOPLAM.unite)} reklam ünitesi ile billboard, CLP, megalight ve dijital OOH reklam çözümleri. Mesai saatlerinde 15 dakikada teklif.`,
   path: "/",
 });
 
@@ -80,7 +80,7 @@ export default async function Home() {
       icon: AjanslarIcon,
       etiket: "Reklam Ajansları",
       slogan: "Brief'iniz 15 dakikada teklife dönsün.",
-      desc: "Hızlı geri dönüş, esnek satın alma, detaylı lokasyon listeleri. Ajansınızın açıkhava operasyonlarındaki güvenilir iş ortağıyız.",
+      desc: "Mesai saatlerinde hızlı geri dönüş, esnek satın alma, detaylı lokasyon listeleri. Ajansınızın açıkhava operasyonlarındaki güvenilir iş ortağıyız.",
       cta: "Ajanslar için detaylar",
       href: "/ajanslar",
     },
@@ -143,7 +143,7 @@ export default async function Home() {
             </ScrollReveal>
             <ScrollReveal direction="up" delay={60} duration={800} priority>
               <div className="text-xs md:text-sm uppercase tracking-[0.2em] font-medium text-[var(--color-primary)]">
-                Türkiye&apos;nin Anadolu Açıkhava Lideri
+                Türkiye genelinde açıkhava reklam
               </div>
             </ScrollReveal>
             <ScrollReveal direction="up" delay={100} duration={1000} priority>
@@ -158,9 +158,9 @@ export default async function Home() {
 
             <ScrollReveal direction="up" delay={400} duration={1000} priority>
               <p className="text-xl md:text-2xl text-[var(--color-text-secondary)] max-w-3xl leading-relaxed">
-                Türkiye genelinde {stats.sehirSayisi} il, {stats.mecraSayisi}{" "}
-                mecra türü, {sayiTr(stats.yuzSayisi)}{" "}ünite — Anadolu&apos;nun
-                her köşesinde markanızın yanındayız.
+                {stats.sehirSayisi} ilde billboard, raket ve LED ekran reklamı:{" "}
+                {stats.mecraSayisi} mecra türü, {sayiTr(stats.yuzSayisi)}{" "}
+                reklam ünitesiyle markanızın yanındayız.
               </p>
             </ScrollReveal>
 
@@ -185,7 +185,7 @@ export default async function Home() {
                 </Link>
               </div>
               <p className="pt-3 text-sm text-[var(--color-text-muted)]">
-                İlk kez mi açıkhava düşünüyorsun? <span className="text-[var(--color-text-secondary)]">WhatsApp ile yaz, baskı yapmadan konuşalım.</span>
+                İlk kez mi açıkhava reklam düşünüyorsunuz? <span className="text-[var(--color-text-secondary)]">WhatsApp&apos;tan yazın, baskı yapmadan konuşalım.</span>
               </p>
             </ScrollReveal>
           </div>
@@ -203,7 +203,7 @@ export default async function Home() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-10 md:gap-8">
             <ScrollReveal direction="up" delay={0}>
               <div className="text-center md:text-left">
-                <div className="text-4xl md:text-6xl font-bold text-gradient">
+                <div className="text-4xl lg:text-6xl font-bold text-gradient">
                   <CountUp end={stats.sehirSayisi} duration={1800} />
                 </div>
                 <div className="mt-3 text-sm uppercase tracking-widest text-[var(--color-text-muted)]">
@@ -214,7 +214,7 @@ export default async function Home() {
 
             <ScrollReveal direction="up" delay={120}>
               <div className="text-center md:text-left">
-                <div className="text-4xl md:text-6xl font-bold text-gradient">
+                <div className="text-4xl lg:text-6xl font-bold text-gradient">
                   <CountUp end={stats.mecraSayisi} duration={1800} />
                 </div>
                 <div className="mt-3 text-sm uppercase tracking-widest text-[var(--color-text-muted)]">
@@ -225,7 +225,7 @@ export default async function Home() {
 
             <ScrollReveal direction="up" delay={240}>
               <div className="text-center md:text-left">
-                <div className="text-4xl md:text-6xl font-bold text-gradient">
+                <div className="text-4xl lg:text-6xl font-bold text-gradient">
                   <CountUp end={stats.yuzSayisi} formatTr duration={2200} />
                 </div>
                 <div className="mt-3 text-sm uppercase tracking-widest text-[var(--color-text-muted)]">
@@ -236,7 +236,7 @@ export default async function Home() {
 
             <ScrollReveal direction="up" delay={360}>
               <div className="text-center md:text-left">
-                <div className="text-4xl md:text-6xl font-bold text-gradient">
+                <div className="text-4xl lg:text-6xl font-bold text-gradient">
                   {erisimEtiketi()}
                 </div>
                 <div className="mt-3 text-sm uppercase tracking-widest text-[var(--color-text-muted)]">
@@ -458,7 +458,7 @@ export default async function Home() {
               </h2>
               <p className="text-lg text-[var(--color-text-secondary)]">
                 Sektörünüze, hedefinize ve bütçenize uygun lokasyon önerilerini
-                15 dakika içinde alın.
+                mesai saatlerinde 15 dakika içinde alın.
               </p>
               <div className="pt-4 flex flex-col sm:flex-row gap-3 justify-center">
                 <Link href="/teklif-al" className="btn-primary">

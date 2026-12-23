@@ -26,7 +26,7 @@ const cozumler = [
     href: "/ajanslar",
     tag: "AJANS",
     label: "Reklam Ajansları",
-    desc: "15 dakika teklif, ajansa özel koşullar, white-label raporlama.",
+    desc: "Mesai içinde 15 dakikada teklif, ajansa özel koşullar, white-label raporlama.",
     icon: Users,
   },
   {
@@ -194,14 +194,16 @@ export function Header() {
         <button
           onClick={() => setMobileOpen(!mobileOpen)}
           className="md:hidden -mr-2.5 flex h-11 w-11 items-center justify-center text-[var(--color-text-primary)]"
-          aria-label="Menüyü aç/kapat"
+          aria-label={mobileOpen ? "Menüyü kapat" : "Menüyü aç"}
+          aria-expanded={mobileOpen}
+          aria-controls="mobil-menu"
         >
           {mobileOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
       </div>
 
       {mobileOpen && (
-        <div className="md:hidden border-t border-[var(--color-border-subtle)] bg-[var(--color-surface)]">
+        <div id="mobil-menu" className="md:hidden border-t border-[var(--color-border-subtle)] bg-[var(--color-surface)]">
           <nav className="container-narrow py-4 flex flex-col gap-1">
             {/* Hizmetler */}
             <Link

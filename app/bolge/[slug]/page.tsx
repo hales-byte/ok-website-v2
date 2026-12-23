@@ -90,15 +90,15 @@ export default async function BolgePage({
         <div className="container-narrow py-16">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="text-center md:text-left">
-              <div className="text-5xl md:text-6xl font-bold text-gradient">{b.iller.length}</div>
+              <div className="text-5xl lg:text-6xl font-bold text-gradient">{b.iller.length}</div>
               <div className="mt-2 text-sm uppercase tracking-widest text-[var(--color-text-muted)]">Kapsanan İl</div>
             </div>
             <div className="text-center md:text-left">
-              <div className="text-5xl md:text-6xl font-bold text-gradient">{sayiTr(b.toplamUnite)}</div>
+              <div className="text-5xl lg:text-6xl font-bold text-gradient">{sayiTr(b.toplamUnite)}</div>
               <div className="mt-2 text-sm uppercase tracking-widest text-[var(--color-text-muted)]">Reklam Ünitesi</div>
             </div>
             <div className="text-center md:text-left">
-              <div className="text-5xl md:text-6xl font-bold text-gradient">{erisimKisa(b.toplamErisim)}</div>
+              <div className="text-5xl lg:text-6xl font-bold text-gradient">{erisimKisa(b.toplamErisim)}</div>
               <div className="mt-2 text-sm uppercase tracking-widest text-[var(--color-text-muted)]">Aylık Erişim</div>
             </div>
           </div>
@@ -157,7 +157,7 @@ export default async function BolgePage({
               {meta.ad} kampanyası için <span className="text-gradient">teklif</span> alın
             </h2>
             <p className="text-lg text-[var(--color-text-secondary)]">
-              Hedef il ve bütçenize uygun lokasyonları 15 dakika içinde önerelim.
+              Hedef il ve bütçenize uygun lokasyonları mesai saatlerinde 15 dakika içinde önerelim.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
               <Link href="/teklif-al" className="btn-primary">

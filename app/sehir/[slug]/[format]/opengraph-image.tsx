@@ -33,7 +33,7 @@ export default async function Image({
 
   // Veri yoksa default brand görseli
   const sehirAdi = detay?.sehir ?? "—";
-  const formatAdi = formatMeta?.name ?? format;
+  const formatAdi = formatMeta?.name ?? "Açıkhava"; // adresteki ham metin görsele yazılmaz
   const lokasyonText = detay
     ? `${sayiTr(detay.adet)} reklam ünitesi`
     : "Türkiye OOH";

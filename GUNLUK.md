@@ -14,6 +14,12 @@
 
 ---
 
+### 2026-12-23 — D2: Denetimde çıkan sorunlar düzeltildi (ÖNİZLEMEDE)
+**Ne yapıldı:** Teklif formu klavyeyle kullanılırken kendi kendine gitmiyor; tablette kesilen rakamlar ve yana kayan sayfalar düzeldi; sitenin altyapısı güncellendi; kanıtlayamayacağımız iddialar ve birbiriyle çelişen yanıt süreleri düzeltildi.
+**Neden:** 23 Aralık denetiminde müşteriyi yanıltabilecek veya talep kaybettirebilecek noktalar bulundu.
+**Ne işe yaradı:** Müşteri talebini özeti görerek kendisi gönderiyor, verdiğimiz söz mesai saatlerimizle uyuşuyor, bilinen altyapı açıkları kapandı.
+**Sırada:** Hakan önizlemeye bakıp onaylarsa canlıya alınacak.
+
 ### 2026-11-29 — M1: Teklif formunun son adımı ve "Teklif Al" düğmeleri elden geçti (CANLI)
 **Ne yapıldı:** Teklif formu gönderilince artık özenli bir teşekkür kartı çıkıyor (onay işareti çizilerek geliyor, "sırada ne olacak" üç adımda yazıyor); bir sorun olursa sakin bir uyarı + "Tekrar dene" çıkıyor ve yazılanlar silinmiyor. Her ekranda tek bir öne çıkan düğme kaldı, telefonda sayfa aşağı kayınca altta sabit bir "Teklif Al" çubuğu beliriyor, tüm düğme ve linkler parmakla rahat basılacak boyuta geldi.
 **Neden:** İnsanlar bir deneyimi en çok son anından hatırlıyor; gönderim anı soğuk ve hataya açıktı. Ayrıca bazı sayfalarda iki üç düğme aynı ağırlıkta olunca asıl adım ("Teklif Al") kayboluyordu.

@@ -32,12 +32,12 @@ export function getStepInfo(step: number): { title: string; subtitle: string } {
       return {
         title: "Sizinle nasıl iletişime geçelim?",
         subtitle:
-          "15 dakika içinde geri dönüş yapacağız. Sadece zorunlu alanları doldurmanız yeterli.",
+          "Mesai saatlerinde 15 dakika, mesai dışında ertesi iş günü içinde dönüş yaparız. Sadece zorunlu alanları doldurmanız yeterli.",
       };
     case 6:
       return {
         title: "Son adım",
-        subtitle: "Talebinizi gözden geçirin, KVKK onayını verip gönderin.",
+        subtitle: "Talebinizi gözden geçirin, KVKK bilgilendirmesini inceleyip gönderin.",
       };
     default:
       return { title: "", subtitle: "" };
