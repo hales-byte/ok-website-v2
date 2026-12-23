@@ -114,7 +114,7 @@ export default async function MarkalarPage() {
           <div className="grid grid-cols-2 md:grid-cols-3 gap-8">
             <ScrollReveal direction="up" delay={0}>
               <div>
-                <div className="text-4xl md:text-6xl font-bold text-gradient">
+                <div className="text-4xl lg:text-6xl font-bold text-gradient">
                   <CountUp end={stats.sehirSayisi} duration={1800} />
                 </div>
                 <div className="mt-2 text-xs uppercase tracking-widest text-[var(--color-text-muted)]">
@@ -124,7 +124,7 @@ export default async function MarkalarPage() {
             </ScrollReveal>
             <ScrollReveal direction="up" delay={120}>
               <div>
-                <div className="text-4xl md:text-6xl font-bold text-gradient">
+                <div className="text-4xl lg:text-6xl font-bold text-gradient">
                   <CountUp
                     end={stats.yuzSayisi}
                     formatTr
@@ -138,7 +138,7 @@ export default async function MarkalarPage() {
             </ScrollReveal>
             <ScrollReveal direction="up" delay={240}>
               <div>
-                <div className="text-4xl md:text-6xl font-bold text-gradient">
+                <div className="text-4xl lg:text-6xl font-bold text-gradient">
                   <CountUp end={TOPLAM.mecra} duration={1600} />
                 </div>
                 <div className="mt-2 text-xs uppercase tracking-widest text-[var(--color-text-muted)]">
@@ -247,13 +247,13 @@ export default async function MarkalarPage() {
                     {
                       kriter: "Yanıt süresi taahhüdü",
                       tipik: "&ldquo;Hızlı dönüş&rdquo; lafı",
-                      ok: "15 dakika SLA, yazılı",
+                      ok: "Mesai içinde 15 dakika",
                       okIyi: true,
                     },
                     {
                       kriter: "Teklif netliği",
                       tipik: "Sözleşme sonrasına kalır",
-                      ok: "Briefe özel net teklif — 15 dakikada",
+                      ok: "Briefe özel net teklif — mesai içinde 15 dakikada",
                       okIyi: true,
                     },
                     {
@@ -271,7 +271,7 @@ export default async function MarkalarPage() {
                     {
                       kriter: "İletişim kanalı",
                       tipik: "E-posta + tel; 1-2 gün cevap",
-                      ok: "WhatsApp + form + e-posta; 15 dk",
+                      ok: "WhatsApp + form + e-posta; mesai içinde 15 dk",
                       okIyi: true,
                     },
                   ].map((row, i) => (
@@ -384,14 +384,14 @@ export default async function MarkalarPage() {
                 Markanızın bir sonraki kampanyasını birlikte planlayalım
               </h2>
               <p className="text-lg text-[var(--color-text-secondary)]">
-                Sektörünüzü, hedefinizi ve bütçenizi paylaşın. 15 dakika içinde
+                Sektörünüzü, hedefinizi ve bütçenizi paylaşın. Mesai saatlerinde 15 dakika içinde
                 stratejik bir öneriyle dönelim.
               </p>
               <ul className="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl mx-auto pt-2 text-left">
                 {[
                   "Stratejik medya planı",
                   "Raporlanabilir sonuç",
-                  "15 dakika yanıt süresi",
+                  "Mesai içinde 15 dakika yanıt",
                 ].map((item) => (
                   <li
                     key={item}

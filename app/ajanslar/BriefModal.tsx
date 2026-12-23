@@ -155,7 +155,7 @@ export function BriefModal({
                 </div>
 
                 <p className="mt-6 text-xs text-[var(--color-text-muted)] text-center">
-                  15 dakikada teklif. Brief gizliliği KVKK uyumlu.
+                  Mesai saatlerinde 15 dakikada teklif. Brief gizliliği KVKK uyumlu.
                 </p>
               </div>
             )}
@@ -176,7 +176,7 @@ export function BriefModal({
                 </h2>
                 <p className="text-sm text-[var(--color-text-secondary)] mb-8">
                   PDF, Word ya da Excel — fark etmez. İki kanaldan birinden
-                  iletebilirsiniz, biz 15 dakika içinde değerlendirip dönüş
+                  iletebilirsiniz, biz mesai saatlerinde 15 dakika içinde değerlendirip dönüş
                   yapıyoruz.
                 </p>
 
@@ -225,11 +225,6 @@ export function BriefModal({
                     </div>
                   </a>
                 </div>
-
-                <p className="mt-6 text-xs text-[var(--color-text-muted)] text-center">
-                  Brief gönderildiğinde otomatik onay yanıtı geliyor — kayboldu
-                  endişesine girmeyin.
-                </p>
               </div>
             )}
           </div>

@@ -90,7 +90,7 @@ export async function generateMetadata({
   // Paylaşım görseli bu rotanın kendi opengraph-image dosyasından gelir.
   return sayfaMeta({
     title: `${il.il} ${formatMeta.name} Reklam — ${sayiTr(adet)} Ünite`,
-    description: `${il.il}${ek} ${formatLow} reklam: ${sayiTr(adet)} reklam ünitesi. ${formatMeta.tagline}. 15 dakikada teklif, hedeflenmiş lokasyon önerisi.`,
+    description: `${il.il}${ek} ${formatLow} reklam: ${sayiTr(adet)} reklam ünitesi. ${formatMeta.tagline}. Mesai içinde 15 dakikada teklif, hedeflenmiş lokasyon önerisi.`,
     path: `/sehir/${slug}/${format}`,
     kendiGorseli: true,
   });
@@ -220,7 +220,7 @@ export default async function SehirFormatPage({
         <div className="container-narrow py-12">
           <div className="grid grid-cols-2 gap-8">
             <div className="text-center md:text-left">
-              <div className="text-5xl md:text-6xl font-bold text-gradient">
+              <div className="text-5xl lg:text-6xl font-bold text-gradient">
                 {sayiTr(adet)}
               </div>
               <div className="mt-2 text-sm uppercase tracking-widest text-[var(--color-text-muted)]">
@@ -228,7 +228,7 @@ export default async function SehirFormatPage({
               </div>
             </div>
             <div className="text-center md:text-left">
-              <div className="text-5xl md:text-6xl font-bold text-gradient">
+              <div className="text-5xl lg:text-6xl font-bold text-gradient">
                 #{buFormatSira}
               </div>
               <div className="mt-2 text-sm uppercase tracking-widest text-[var(--color-text-muted)]">
@@ -353,7 +353,7 @@ export default async function SehirFormatPage({
             </h2>
             <p className="text-lg text-[var(--color-text-secondary)]">
               Hedefinize ve bütçenize uygun {mecraCumleIci(formatMeta.name)}{" "}
-              lokasyonlarını 15 dakika içinde önerelim.
+              lokasyonlarını mesai saatlerinde 15 dakika içinde önerelim.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
               <Link href="/teklif-al" className="btn-primary">

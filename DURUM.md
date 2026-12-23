@@ -5,6 +5,18 @@
 **Son güncelleme:** 2026-12-23 · Claude (**G12 ana sayfa akışı + Kurumsal menüsü + /sss — CANLI, `5fa2941`.** Hakan onayı (23.12: "1- onay 2- onay" — İletişim Kurumsal altında kalıyor) → dal M1'in üstüne yeniden bazlandı (`onizleme/g12-ana-sayfa-akis`, önizleme `dpl_CCiW…` READY) → v3 fast-forward → üretim `dpl_67Au…` READY. Canlı = origin/v3 = `5fa2941` + bu kapanış notu. **Bekleyen:** D2 (`onizleme/d2-denetim-duzeltmeleri`) artık G12'nin üstüne yeniden bazlanmalı. Önceki: M1 CANLI `e001b15`.)
 
 
+## D2 — 23.12 denetiminin düzeltmeleri (ÖNİZLEMEDE, yayın onayı bekliyor)
+- **Form:** Enter tuşu artık istemeden göndermiyor (dinleyici düğme/link odağını atlar, 6. adımda kısayol yok, Devam ve Gönder ayrı düğme) · uyarı varken Devam kapalı · yenilemede 5. adıma dönülür · "Düzenle" hep görünür · odak yeni başlığa taşınır.
+- **Görünüm:** sayaçlar `text-4xl lg:text-6xl` · footer md'de 2 sütun, lg'de 3+2+2+2+3 · /hizmetler ve KVKK başvuru formu telefonda taşmıyor.
+- **Güvenlik:** next 16.2.10 → 16.5.3, zod 4.6.7 (`npm audit` 0) · `lib/istek-siniri.ts`: IP başına 10 dakikada 5 deneme (sunucu belleğinde; dağıtık saldırıyı kesmez).
+- **Metin:** "lider" ve "en geniş ağ" iddiaları kalktı · yanıt sözü: mesai saatlerinde 15 dakika, dışında en geç ertesi iş günü · "otomatik onay yanıtı" cümlesi silindi.
+- **SEO:** robots'ta `/_next/` açıldı · Totem il sayfaları 308 (sitemap 131 → 129) · LocalBusiness adı + resmi unvan · /envanter React #418 giderildi.
+- **Doğrulama:** build ✓ · check:envanter ✓ · 21 sayfa × 6 genişlikte taşma/kırpılma 0 · klavye senaryolarında istem dışı gönderim 0.
+- **Açık:** v3'e alma onayı · 86 il×mecra sayfası (Search Console verisi gerekli) · G12 bu paketin üstüne uyarlanmalı.
+
+> Önceki güncelleme: 2026-11-29 · Claude (**M1 teklif hattı mikro-etkileşimleri — CANLI, `e001b15`.** Hakan onayı (29.11) → `onizleme/m1-teklif-etkilesim` push → v3 fast-forward → Vercel üretim derlemesi `dpl_8TUW…` READY. Canlı = origin/v3 = `e001b15` + bu kapanış notu. Önceki: V9 envanter CANLI `ad5e6fc`.)
+- **G12 üstüne oturtma (23.12, Claude — bulut oturumu):** G12 canlıya çıkınca D2 `onizleme/d2-g12` dalında güncel v3'ün üstüne yeniden bazlandı (orijinal `onizleme/d2-denetim-duzeltmeleri` dalına dokunulmadı). Çakışmalar: `app/page.tsx` (D2'nin metin/sayaç değişiklikleri G12 sürümüne işlendi; "Kim için biz?" kart metni bölümle birlikte düştü) · `Header.tsx` (mobil düğme `aria-label`/`aria-controls` + `id="mobil-menu"` G12 Header'ına; Ajans açıklamasındaki "Mesai içinde" ifadesi `menu.ts`'e) · DURUM/GÜNLÜK (iki taraf da korundu). G12'nin yeni metinlerine de "mesai saatlerinde" eklendi (`/sss` alt çağrısı, `menu.ts` Ajans).
+
 ## G12 — ana sayfa akışı + Kurumsal menüsü (CANLI, commit `5fa2941`)
 - **İstek (Hakan, 24.11):** "Ana sayfa akışını daha mantıklı bir hale getir. Gereksiz bölümleri yukarıda açılır menüye kaldırabilirsin."
 - **Yeni sıra:** Hero → Sayaçlar → **Mecra vitrini** (ne satıyoruz) → İş birlikleri / logo akışı (kimlerle) → 4 adımda yayında (nasıl) → Alt CTA. Eski sıra: Hero → Sayaçlar → Kim için biz? → İş birlikleri → Mecra vitrini → Süreç → SSS → Alt CTA.

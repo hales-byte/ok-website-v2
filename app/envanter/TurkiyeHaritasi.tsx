@@ -216,8 +216,8 @@ export default function TurkiyeHaritasi({ iller }: { iller: HaritaIl[] }) {
                 className={aktif ? "harita-il" : ""}
               >
                 <title>
-                  {p.ad}
-                  {il ? ` — ${sayiTr(il.toplam)} reklam ünitesi` : " — bu ilde envanter yok"}
+                  {/* Tek metin parçası olmalı: <title> çok parçayla basılınca React #418 */}
+                  {`${p.ad} — ${il ? `${sayiTr(il.toplam)} reklam ünitesi` : "bu ilde envanter yok"}`}
                 </title>
               </path>
             );

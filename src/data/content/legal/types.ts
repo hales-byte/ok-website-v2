@@ -28,6 +28,7 @@ export type Blok =
   | { tip: "p"; icerik: Metin }
   | { tip: "ul"; ogeler: Metin[] }
   | { tip: "not"; icerik: Metin } // blockquote / kısa uyarı
+  | { tip: "yaziAlani" } // elle doldurulacak boş satır (yazdırılan form)
   | { tip: "tablo"; basliklar: string[]; satirlar: string[][] };
 
 export interface LegalDoc {

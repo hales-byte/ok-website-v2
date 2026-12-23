@@ -14,6 +14,12 @@
 
 ---
 
+### 2026-12-23 — D2: Denetimde çıkan sorunlar düzeltildi (ÖNİZLEMEDE)
+**Ne yapıldı:** Teklif formu klavyeyle kullanılırken kendi kendine gitmiyor; tablette kesilen rakamlar ve yana kayan sayfalar düzeldi; sitenin altyapısı güncellendi; kanıtlayamayacağımız iddialar ve birbiriyle çelişen yanıt süreleri düzeltildi.
+**Neden:** 23 Aralık denetiminde müşteriyi yanıltabilecek veya talep kaybettirebilecek noktalar bulundu.
+**Ne işe yaradı:** Müşteri talebini özeti görerek kendisi gönderiyor, verdiğimiz söz mesai saatlerimizle uyuşuyor, bilinen altyapı açıkları kapandı.
+**Sırada:** Hakan önizlemeye bakıp onaylarsa canlıya alınacak.
+
 ### 2026-12-23 — G12: Ana sayfa sadeleşti, SSS kendi sayfasına taşındı (CANLI)
 **Ne yapıldı:** Ana sayfa artık şu sırayla akıyor: giriş → rakamlar → mecralarımız → çalıştığımız markalar → 4 adımda yayında → teklif çağrısı. "Kim için biz?" kartları ana sayfadan çıktı (aynı üç sayfa üst menüde "Çözümler" altında duruyor), Sıkça Sorulan Sorular kendi sayfasına taşındı ve üst menüye "Kurumsal" adında yeni bir açılır menü geldi (Hakkımızda · SSS · İletişim).
 **Neden:** Ziyaretçi ne sattığımızı görmeden önce telefonda 5 ekran kaydırıyordu; ürün (mecralar) aşağıda kalmıştı.

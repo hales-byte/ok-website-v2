@@ -13,7 +13,7 @@ export const SEHIR_NEDEN = {
       ikon: "clock",
       baslik: "15 dakikada teklif",
       metin:
-        "Brief'iniz üzerinden şehir, mecra ve süreye göre net teklif — 15 dakika içinde yanıt.",
+        "Brief'iniz üzerinden şehir, mecra ve süreye göre net teklif — mesai saatlerinde 15 dakika içinde yanıt.",
     },
     {
       ikon: "camera",

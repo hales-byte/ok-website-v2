@@ -40,7 +40,7 @@ const yaklasimlar = [
   {
     icon: Zap,
     title: "Hızlı yanıt",
-    desc: "Brief'inizi aldıktan 15 dakika içinde teklifiniz hazır. Uzmanlarımız tüm karar süreçlerinizde yanınızda.",
+    desc: "Brief'inizi aldıktan sonra mesai saatlerinde 15 dakika içinde teklifiniz hazır. Uzmanlarımız tüm karar süreçlerinizde yanınızda.",
   },
 ];
 
@@ -162,7 +162,7 @@ export default async function HakkimizdaPage() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
             <ScrollReveal direction="up" delay={0}>
               <div>
-                <div className="text-4xl md:text-6xl font-bold text-gradient">
+                <div className="text-4xl lg:text-6xl font-bold text-gradient">
                   <CountUp end={stats.sehirSayisi} duration={1800} />
                 </div>
                 <div className="mt-3 text-xs uppercase tracking-widest text-[var(--color-text-muted)]">
@@ -173,7 +173,7 @@ export default async function HakkimizdaPage() {
 
             <ScrollReveal direction="up" delay={120}>
               <div>
-                <div className="text-4xl md:text-6xl font-bold text-gradient">
+                <div className="text-4xl lg:text-6xl font-bold text-gradient">
                   <CountUp end={stats.yuzSayisi} formatTr duration={2200} />
                 </div>
                 <div className="mt-3 text-xs uppercase tracking-widest text-[var(--color-text-muted)]">
@@ -184,7 +184,7 @@ export default async function HakkimizdaPage() {
 
             <ScrollReveal direction="up" delay={240}>
               <div>
-                <div className="text-4xl md:text-6xl font-bold text-gradient">
+                <div className="text-4xl lg:text-6xl font-bold text-gradient">
                   <CountUp end={TOPLAM.mecra} duration={1500} />
                 </div>
                 <div className="mt-3 text-xs uppercase tracking-widest text-[var(--color-text-muted)]">
@@ -195,11 +195,11 @@ export default async function HakkimizdaPage() {
 
             <ScrollReveal direction="up" delay={360}>
               <div>
-                <div className="text-4xl md:text-6xl font-bold text-gradient">
+                <div className="text-4xl lg:text-6xl font-bold text-gradient">
                   <CountUp end={15} suffix=" dk" duration={1800} />
                 </div>
                 <div className="mt-3 text-xs uppercase tracking-widest text-[var(--color-text-muted)]">
-                  Yanıt Süresi
+                  Mesai İçi Yanıt
                 </div>
               </div>
             </ScrollReveal>

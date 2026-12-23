@@ -239,15 +239,16 @@ export function Header() {
         <button
           onClick={() => setMobileOpen(!mobileOpen)}
           className="md:hidden -mr-2.5 flex h-11 w-11 items-center justify-center text-[var(--color-text-primary)]"
-          aria-label="Menüyü aç/kapat"
+          aria-label={mobileOpen ? "Menüyü kapat" : "Menüyü aç"}
           aria-expanded={mobileOpen}
+          aria-controls="mobil-menu"
         >
           {mobileOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
       </div>
 
       {mobileOpen && (
-        <div className="md:hidden border-t border-[var(--color-border-subtle)] bg-[var(--color-surface)] max-h-[calc(100dvh-4.5rem)] overflow-y-auto">
+        <div id="mobil-menu" className="md:hidden border-t border-[var(--color-border-subtle)] bg-[var(--color-surface)] max-h-[calc(100dvh-4.5rem)] overflow-y-auto">
           <nav className="container-narrow py-4 flex flex-col gap-1">
             <Link
               href="/hizmetler"

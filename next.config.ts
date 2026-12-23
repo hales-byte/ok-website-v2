@@ -37,7 +37,7 @@ const FORMAT_PAGE_KEY: Record<string, string> = {
   "LED": "led",
   "GIANTBOARD": "giantboard",
   "POLE BANNER": "pole-banner",
-  "TOTEM": "totem",
+  // TOTEM bilerek yok: kendi sayfası üretilmez → /sehir/<il>/totem 308 ile ile gider
 };
 
 function slugifyTr(str: string): string {

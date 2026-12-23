@@ -10,6 +10,7 @@ import {
 } from "./types";
 import { buildNotificationEmail } from "./email-template";
 import { AYDINLATMA_VERSIYONU } from "@/lib/kvkk";
+import { istekIzni } from "@/lib/istek-siniri";
 
 /**
  * Hata loglarında PII echo'sunu engellemek için Resend hata
@@ -169,6 +170,17 @@ export async function submitTeklif(
     referrer = h.get("referer") || null;
   } catch {
     // Headers alınamazsa devam et, kritik değil
+  }
+
+  // ─── IP başına sınır: 10 dakikada en fazla 5 gönderim denemesi ───
+  // IP okunamazsa sınır uygulanmaz (gerçek müşteri yanlışlıkla engellenmesin).
+  if (ip && !istekIzni(ip)) {
+    console.warn("Teklif formu: IP başına istek sınırı aşıldı.");
+    return {
+      success: false,
+      error:
+        "Kısa sürede çok sayıda talep gönderildi. Lütfen birkaç dakika sonra tekrar deneyin veya bize WhatsApp'tan yazın.",
+    };
   }
 
   // ─── Payload hazırla (e-posta şablonunun beklediği yapı) ───

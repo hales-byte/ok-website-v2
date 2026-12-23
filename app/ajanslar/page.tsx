@@ -21,7 +21,7 @@ import { BriefModal } from "./BriefModal";
 export const metadata: Metadata = sayfaMeta({
   title: "Reklam Ajansları İçin OOH Tedarikçi",
   description:
-    "Brief'iniz 15 dakikada teklife dönüşsün. Ajanslar için Türkiye geneli OOH envanter, white-label raporlama, ajansa özel koşullar ve hızlı teslimat.",
+    "Brief'iniz mesai saatlerinde 15 dakikada teklife dönüşsün. Ajanslar için Türkiye geneli OOH envanter, white-label raporlama, ajansa özel koşullar ve hızlı teslimat.",
   path: "/ajanslar",
 });
 
@@ -63,7 +63,7 @@ const briefSteps = [
   {
     num: "02",
     title: "Otomatik özetlenir",
-    desc: "Sistemimiz brief'i ekibe işlerken anahtar parametreleri yapılandırır. Ekip 15 dakika içinde teklif çıkarır.",
+    desc: "Sistemimiz brief'i ekibe işlerken anahtar parametreleri yapılandırır. Ekip mesai saatlerinde 15 dakika içinde teklif çıkarır.",
   },
   {
     num: "03",
@@ -114,7 +114,7 @@ export default async function AjanslarPage() {
                 </a>
               </div>
               <p className="text-xs text-[var(--color-text-muted)] pt-1">
-                Net teklif briefiniz üzerinden 15 dakikada hazırlanır.
+                Net teklif briefiniz üzerinden mesai saatlerinde 15 dakikada hazırlanır.
               </p>
             </div>
           </ScrollReveal>
@@ -317,7 +317,7 @@ export default async function AjanslarPage() {
               </h2>
               <ul className="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl mx-auto text-left">
                 {[
-                  "15 dakika yanıt süresi",
+                  "Mesai içinde 15 dakika yanıt",
                   "White-label raporlama",
                   "Ajansa özel koşullar",
                 ].map((item) => (

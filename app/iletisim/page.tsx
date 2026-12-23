@@ -7,7 +7,7 @@ import { sayfaMeta } from "@/lib/seo";
 export const metadata: Metadata = sayfaMeta({
   title: "İletişim",
   description:
-    "Objektif Kriter ile iletişime geçin. OOH reklam kampanyalarınız için 15 dakika içinde dönüş yapıyoruz.",
+    "Objektif Kriter ile iletişime geçin. OOH reklam kampanyalarınız için mesai saatlerinde 15 dakika içinde dönüş yapıyoruz.",
   path: "/iletisim",
 });
 
@@ -90,7 +90,7 @@ export default async function IletisimPage() {
             </h1>
             <p className="text-lg md:text-xl text-[var(--color-text-secondary)] leading-relaxed">
               Kampanyanız ne aşamada olursa olsun — fikir aşaması, lokasyon
-              araştırması veya hızlı teklif — bize ulaşın. 15 dakika içinde
+              araştırması veya hızlı teklif — bize ulaşın. Mesai saatlerinde 15 dakika içinde
               dönüş yapıyoruz.
             </p>
           </div>
@@ -164,7 +164,7 @@ export default async function IletisimPage() {
                 Pazartesi — Cuma
               </div>
               <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed">
-                09:00 — 18:00 arası ofiste, email ile her zaman ulaşılabilir.
+                09:00 — 18:00 arası ofiste, e-posta ile her zaman yazabilirsiniz.
               </p>
             </div>
           </div>
@@ -222,7 +222,7 @@ export default async function IletisimPage() {
             </h2>
             <p className="text-lg text-[var(--color-text-secondary)]">
               Sektörünüzü, hedefinizi ve bütçenizi paylaşın. Size en uygun
-              format ve lokasyon kombinasyonunu 15 dakika içinde gönderelim.
+              format ve lokasyon kombinasyonunu mesai saatlerinde 15 dakika içinde gönderelim.
             </p>
             <div className="pt-4">
               <Link href="/teklif-al" className="btn-primary">

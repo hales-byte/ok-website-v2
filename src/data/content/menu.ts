@@ -35,7 +35,7 @@ export const COZUMLER_MENU = {
       href: "/ajanslar",
       tag: "AJANS",
       label: "Reklam Ajansları",
-      desc: "15 dakika teklif, ajansa özel koşullar, white-label raporlama.",
+      desc: "Mesai içinde 15 dakikada teklif, ajansa özel koşullar, white-label raporlama.",
     },
     {
       href: "/ilk-kampanyaniz",

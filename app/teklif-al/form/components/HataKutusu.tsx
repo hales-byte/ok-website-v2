@@ -46,7 +46,10 @@ export function HataKutusu({ mesaj, onTekrarDene, tekrarDeneniyor }: HataKutusuP
               {HATA_KUTUSU.baslik}
             </div>
             <p className="text-[var(--color-text-secondary)]">{mesaj}</p>
-            <p className="text-[var(--color-text-secondary)]">{HATA_KUTUSU.korundu}</p>
+            {/* Yalnız gerçekten korunduysa söyle (eksik alan uyarısında değil) */}
+            {onTekrarDene && (
+              <p className="text-[var(--color-text-secondary)]">{HATA_KUTUSU.korundu}</p>
+            )}
 
             {onTekrarDene && (
               <button
