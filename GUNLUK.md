@@ -14,11 +14,11 @@
 
 ---
 
-### 2026-11-24 — G12: Ana sayfa sadeleşti, SSS kendi sayfasına taşındı (önizlemede)
+### 2026-12-23 — G12: Ana sayfa sadeleşti, SSS kendi sayfasına taşındı (CANLI)
 **Ne yapıldı:** Ana sayfa artık şu sırayla akıyor: giriş → rakamlar → mecralarımız → çalıştığımız markalar → 4 adımda yayında → teklif çağrısı. "Kim için biz?" kartları ana sayfadan çıktı (aynı üç sayfa üst menüde "Çözümler" altında duruyor), Sıkça Sorulan Sorular kendi sayfasına taşındı ve üst menüye "Kurumsal" adında yeni bir açılır menü geldi (Hakkımızda · SSS · İletişim).
 **Neden:** Ziyaretçi ne sattığımızı görmeden önce telefonda 5 ekran kaydırıyordu; ürün (mecralar) aşağıda kalmıştı.
 **Ne işe yaradı:** Mecralar telefonda 5. ekrandan 2. ekrana çıktı, sayfa yaklaşık %20 kısaldı; hiçbir içerik silinmedi, hepsine menüden ulaşılıyor. Üst menü 5 bağlantıdan 4 başlığa indi.
-**Sırada:** Hakan önizlemeyi onaylarsa canlıya alınır.
+**Sırada:** Hakan 23.12'de onayladı (İletişim Kurumsal menüsünde kalıyor); arada canlıya çıkan teklif hattı işiyle (M1) birleştirilip aynı gün canlıya alındı ve kontrol edildi. Bugünkü denetim düzeltmeleri (D2) canlıya alınırken bu değişikliğin üstüne oturtulması gerekecek.
 
 ### 2026-11-29 — M1: Teklif formunun son adımı ve "Teklif Al" düğmeleri elden geçti (CANLI)
 **Ne yapıldı:** Teklif formu gönderilince artık özenli bir teşekkür kartı çıkıyor (onay işareti çizilerek geliyor, "sırada ne olacak" üç adımda yazıyor); bir sorun olursa sakin bir uyarı + "Tekrar dene" çıkıyor ve yazılanlar silinmiyor. Her ekranda tek bir öne çıkan düğme kaldı, telefonda sayfa aşağı kayınca altta sabit bir "Teklif Al" çubuğu beliriyor, tüm düğme ve linkler parmakla rahat basılacak boyuta geldi.
